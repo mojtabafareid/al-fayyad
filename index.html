@@ -2,7 +2,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="الفياض التساب — منصة إعلامية شخصية لمحمد فياض، تتناول الشخصيات وكرة القدم والمقالات والآراء والتحليلات.">
+<meta name="description" content="الفياض التساب — منصة إعلامية شخصية لمحمد فياض.">
 <title>الفياض التساب | محمد فياض</title><link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet"><style>
@@ -61,6 +61,13 @@ border:1px dashed rgba(201,164,92,.6);
 color:#b99b66;border-radius:50%;
 font-size:9px;line-height:1.3;
 display:grid;place-content:center;text-align:center;
+overflow:hidden;
+}
+
+.logo-placeholder img{
+width:100%;
+height:100%;
+object-fit:contain;
 }
 
 .brand-name,.footer-brand{
@@ -92,13 +99,7 @@ border-radius:50%;
 width:42px;height:42px;
 font-size:19px;
 cursor:pointer;
-transition:.25s;
 flex-shrink:0;
-}
-
-.theme-toggle:hover{
-background:var(--gold);
-color:#17130c;
 }
 
 .menu-toggle{
@@ -285,7 +286,6 @@ border-top:1px solid rgba(255,255,255,.06);
 margin-top:18px;padding-top:14px;text-align:center;
 }
 
-/* الوضع النهاري */
 body.light-theme{
 --bg:#f6f3ec;
 --surface:#eee9df;
@@ -372,8 +372,8 @@ flex-direction:column;gap:12px;
 }
 </style></head><body><header class="site-header">
 <div class="container nav-wrap"><a class="brand" href="#home" aria-label="الفياض التساب - الرئيسية">
-<span class="logo-placeholder">مساحة<br>الشعار</span>
-<span class="brand-name">الفياض التساب<span class="brand-dot">.</span></span>
+<span class="logo-placeholder" id="siteLogo">مساحة<br>الشعار</span>
+<span class="brand-name" id="headerSiteName">الفياض التساب<span class="brand-dot">.</span></span>
 </a><button class="menu-toggle" id="menuToggle" aria-label="فتح القائمة" aria-expanded="false">☰</button>
 
 <nav class="main-nav" id="mainNav">
@@ -384,16 +384,18 @@ flex-direction:column;gap:12px;
 <a href="#contact">تواصل</a>
 </nav><button class="theme-toggle" id="themeToggle" aria-label="تفعيل الوضع النهاري" title="تغيير المظهر">☀️</button>
 
-<a class="admin-link" href="#admin-note">دخول الكاتب <span>↗</span></a>
+<a class="admin-link" href="admin.html">دخول الكاتب <span>↗</span></a>
 
 </div>
 </header><main><section class="hero" id="home">
-<div class="hero-glow"></div>
-<div class="container hero-content"><p class="eyebrow"><span></span> منصة إعلامية شخصية</p><h1>رؤية إعلامية<br><em>وصوت محلي.</em></h1><p class="hero-copy">«الفياض التساب» منصة محمد فياض الإعلامية؛ مساحة لمتابعة الشخصيات، وكرة القدم، والمقالات الإعلامية، والآراء والتحليلات.</p><div class="hero-actions">
+<div class="hero-glow"></div><div class="container hero-content">
+<p class="eyebrow"><span></span> منصة إعلامية شخصية</p><h1>رؤية إعلامية<br><em>وصوت محلي.</em></h1><p class="hero-copy" id="siteDescription">
+«الفياض التساب» منصة محمد فياض الإعلامية؛ مساحة لمتابعة الشخصيات، وكرة القدم، والمقالات الإعلامية، والآراء والتحليلات.
+</p><div class="hero-actions">
 <a class="button button-gold" href="#latest">اكتشف أحدث الموضوعات <span>←</span></a>
 <a class="text-link" href="#about">تعرّف على الكاتب</a>
-</div><div class="hero-signature">محمد فياض <span>— شخصية إعلامية محلية</span></div></div>
-<div class="hero-side-mark" aria-hidden="true">AL-FAYYAD</div>
+</div><div class="hero-signature">محمد فياض <span>— شخصية إعلامية محلية</span></div>
+</div><div class="hero-side-mark" aria-hidden="true">AL-FAYYAD</div>
 </section><section class="intro-strip">
 <div class="container strip-inner">
 <span class="strip-line"></span>
@@ -401,7 +403,8 @@ flex-direction:column;gap:12px;
 <span class="strip-line"></span>
 </div>
 </section><section class="section latest-section" id="latest">
-<div class="container"><div class="section-heading">
+<div class="container">
+<div class="section-heading">
 <div>
 <p class="eyebrow">آخر ما نُشر</p>
 <h2>أحدث <em>الموضوعات</em></h2>
@@ -412,13 +415,16 @@ flex-direction:column;gap:12px;
 <h3>ترقّبوا أولى المنشورات</h3>
 <p>ستظهر هنا أحدث موضوعات محمد فياض بعد تفعيل النشر من لوحة التحكم.</p>
 <span class="empty-caption">قريباً… محتوى الفياض التساب</span>
-</div></div>
+</div>
+</div>
 </section><section class="section categories-section" id="categories">
-<div class="container"><div class="section-heading centered">
+<div class="container">
+<div class="section-heading centered">
 <p class="eyebrow">تصفّح الموضوعات</p>
 <h2>أقسام <em>الفياض التساب</em></h2>
-<p class="section-subtitle">أربعة أقسام رئيسية، مع إمكانية إضافة أقسام جديدة يدوياً من لوحة الإدارة عند تجهيزها.</p>
-</div><div class="category-grid"><a class="category-card" href="#latest">
+<p class="section-subtitle">أربعة أقسام رئيسية، مع إمكانية إضافة أقسام جديدة مستقبلاً.</p>
+</div><div class="category-grid">
+<a class="category-card" href="#latest">
 <span class="category-number">01</span>
 <span class="category-icon">◈</span>
 <h3>شخصيات</h3>
@@ -442,7 +448,8 @@ flex-direction:column;gap:12px;
 <h3>آراء وتحليلات</h3>
 <p>وجهات نظر وقراءات تحليلية للأحداث والموضوعات المختلفة.</p>
 <span class="card-arrow">←</span>
-</a></div>
+</a>
+</div>
 </div>
 </section><section class="about-section" id="about">
 <div class="container about-wrap"><div class="about-ornament" aria-hidden="true">
@@ -450,7 +457,9 @@ flex-direction:column;gap:12px;
 </div><div class="about-copy">
 <p class="eyebrow">نبذة تعريفية</p>
 <h2>محمد <em>فياض</em></h2>
-<p>محمد فياض شخصية إعلامية محلية، ويقدّم عبر «الفياض التساب» موضوعات متنوعة عن الشخصيات وكرة القدم، إلى جانب المقالات الإعلامية والآراء والتحليلات. وتُتاح مساحة لإضافة أقسام جديدة مستقبلاً بما يتناسب مع تطور المحتوى.</p>
+<p id="authorBio">
+محمد فياض شخصية إعلامية محلية، ويقدّم عبر «الفياض التساب» موضوعات متنوعة عن الشخصيات وكرة القدم، إلى جانب المقالات الإعلامية والآراء والتحليلات. وتُتاح مساحة لإضافة أقسام جديدة مستقبلاً بما يتناسب مع تطور المحتوى.
+</p>
 <a class="text-link" href="#contact">تواصل مع الكاتب <span>←</span></a>
 </div></div>
 </section><section class="contact-section" id="contact">
@@ -460,14 +469,35 @@ flex-direction:column;gap:12px;
 <p>يمكن إضافة بريد التواصل وروابط الحسابات الرسمية هنا عند تجهيزها.</p>
 <a class="button button-outline" href="#about">تعرّف على محمد فياض</a>
 </div>
-</section></main><footer class="site-footer" id="admin-note"><div class="container footer-inner">
-<a class="footer-brand" href="#home">الفياض التساب<span>.</span></a>
+</section></main><footer class="site-footer">
+<div class="container footer-inner">
+<a class="footer-brand" href="#home" id="footerSiteName">الفياض التساب<span>.</span></a>
 <p>© <span id="year"></span> الفياض التساب — جميع الحقوق محفوظة لمحمد فياض.</p>
-<span class="footer-note">مساحة الشعار قابلة للاستبدال</span>
+<span class="footer-note">منصة الفياض التساب الإعلامية</span>
 </div><div class="container admin-disclaimer">
-هذه نسخة واجهة أمامية. إدارة المنشورات والأقسام وإضافة أقسام جديدة يدوياً ستُفعّل عبر لوحة إدارة آمنة مرتبطة بقاعدة بيانات في المرحلة التالية.
-</div></footer><script src="script.js"></script><script>
-/* تبديل الوضع الليلي والنهاري */
+منصة الفياض التساب الإعلامية — محمد فياض.
+</div>
+</footer><script>
+/* قائمة الهاتف */
+const menuToggle = document.getElementById("menuToggle");
+const mainNav = document.getElementById("mainNav");
+
+menuToggle.addEventListener("click", () => {
+mainNav.classList.toggle("open");
+menuToggle.setAttribute(
+"aria-expanded",
+mainNav.classList.contains("open") ? "true" : "false"
+);
+});
+
+mainNav.querySelectorAll("a").forEach(link => {
+link.addEventListener("click", () => {
+mainNav.classList.remove("open");
+menuToggle.setAttribute("aria-expanded","false");
+});
+});
+
+/* الوضع الليلي والنهاري */
 const themeToggle = document.getElementById("themeToggle");
 const savedTheme = localStorage.getItem("fayyad-theme");
 
@@ -496,5 +526,98 @@ localStorage.setItem("fayyad-theme",isLight ? "light" : "dark");
 
 /* السنة الحالية */
 document.getElementById("year").textContent = new Date().getFullYear();
+</script><script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+import {
+getFirestore,
+doc,
+onSnapshot
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+apiKey: "AIzaSyCGwt8im3TKkkfbEQP5__sqH6tp-NB-IUM",
+authDomain: "al-fayyad.firebaseapp.com",
+projectId: "al-fayyad",
+storageBucket: "al-fayyad.firebasestorage.app",
+messagingSenderId: "108693654676",
+appId: "1:108693654676:web:a343c20c7828ed937db881"
+};
+
+try {
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+const settingsRef = doc(db,"siteSettings","main");
+
+onSnapshot(settingsRef,(snapshot)=>{
+
+if(!snapshot.exists()) return;
+
+const data = snapshot.data();
+
+/* اسم الموقع */
+if(data.siteName){
+
+const headerName = document.getElementById("headerSiteName");
+const footerName = document.getElementById("footerSiteName");
+
+headerName.textContent = data.siteName;
+
+const headerDot = document.createElement("span");
+headerDot.className = "brand-dot";
+headerDot.textContent = ".";
+headerName.appendChild(headerDot);
+
+footerName.textContent = data.siteName;
+
+const footerDot = document.createElement("span");
+footerDot.textContent = ".";
+footerName.appendChild(footerDot);
+
+document.title = data.siteName + " | محمد فياض";
+}
+
+/* وصف الموقع */
+if(data.siteDescription){
+document.getElementById("siteDescription").textContent =
+data.siteDescription;
+
+document.querySelector('meta[name="description"]').setAttribute(
+"content",
+data.siteDescription
+);
+}
+
+/* نبذة الكاتب */
+if(data.authorBio){
+document.getElementById("authorBio").textContent =
+data.authorBio;
+}
+
+/* شعار الموقع */
+if(data.logoUrl){
+
+const logo = document.getElementById("siteLogo");
+logo.innerHTML = "";
+
+const image = document.createElement("img");
+image.src = data.logoUrl;
+image.alt = "شعار الفياض التساب";
+
+image.onerror = () => {
+logo.textContent = "الفياض";
+};
+
+logo.appendChild(image);
+}
+
+},(error)=>{
+console.error("Firebase settings error:",error);
+});
+
+}catch(error){
+console.error("Firebase initialization error:",error);
+}
 </script></body>
 </html>
