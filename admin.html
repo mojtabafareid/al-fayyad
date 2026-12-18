@@ -1,0 +1,154 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>إدارة الفياض التساب</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101010;color:#fff;font-family:Tahoma,Arial,sans-serif}
+header{background:#191919;padding:22px;text-align:center;border-bottom:2px solid #c9a227}
+h1,h2{color:#d8b442}
+main{max-width:750px;margin:30px auto;padding:15px}
+.card{background:#1d1d1d;padding:22px;border-radius:14px;margin-bottom:20px}
+label{display:block;margin:15px 0 7px}
+input,textarea{width:100%;padding:13px;border:1px solid #555;border-radius:7px;background:#111;color:white;font-size:15px}
+textarea{min-height:110px;resize:vertical}
+button{background:#c9a227;color:#111;border:0;padding:13px 20px;border-radius:7px;font-weight:bold;cursor:pointer;margin-top:15px}
+button:hover{background:#e3c65b}
+.secondary{background:#444;color:white;margin-right:8px}
+.hidden{display:none}
+#message{margin-top:15px;color:#e3c65b}
+</style>
+</head>
+<body><header>
+<h1>الفياض التساب</h1>
+<p>لوحة إدارة الموقع</p>
+</header><main>
+<section class="card" id="loginBox">
+<h2>تسجيل دخول المدير</h2>
+<label>البريد الإلكتروني</label>
+<input type="email" id="email" placeholder="أدخل بريد المدير">
+<label>كلمة المرور</label>
+<input type="password" id="password" placeholder="كلمة المرور">
+<button id="loginBtn">دخول</button>
+<p id="loginMessage"></p>
+</section><section class="card hidden" id="adminBox">
+<h2>إعدادات الموقع</h2><label>اسم الموقع</label>
+<input id="siteName">
+
+<label>وصف الموقع</label>
+
+<textarea id="siteDescription"></textarea><label>نبذة عن الكاتب</label>
+
+<textarea id="authorBio"></textarea><label>رابط الشعار</label>
+<input id="logoUrl" type="url" placeholder="ضع رابط صورة الشعار">
+
+<button id="saveBtn">حفظ التعديلات</button>
+<button class="secondary" id="logoutBtn">تسجيل الخروج</button>
+
+<p id="message"></p>
+</section>
+</main><script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+import {
+ getAuth,
+ signInWithEmailAndPassword,
+ onAuthStateChanged,
+ signOut
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
+
+import {
+ getFirestore,
+ doc,
+ getDoc,
+ setDoc
+} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+const firebaseConfig = {
+ apiKey: "AIzaSyCGwt8im3TKkkfbEQP5__sqH6tp-NB-IUM",
+ authDomain: "al-fayyad.firebaseapp.com",
+ projectId: "al-fayyad",
+ storageBucket: "al-fayyad.firebasestorage.app",
+ messagingSenderId: "108693654676",
+ appId: "1:108693654676:web:a343c20c7828ed937db881"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const settingsRef = doc(db,"siteSettings","main");
+
+const ADMIN_UID = "MpyfgZQRHdXYcAWJ8yYqu0K4GY33";
+
+const loginBox = document.getElementById("loginBox");
+const adminBox = document.getElementById("adminBox");
+const loginMessage = document.getElementById("loginMessage");
+const message = document.getElementById("message");
+
+document.getElementById("loginBtn").onclick = async () => {
+ const email = document.getElementById("email").value.trim();
+ const password = document.getElementById("password").value;
+
+ loginMessage.textContent = "جارٍ تسجيل الدخول...";
+
+ try {
+   await signInWithEmailAndPassword(auth,email,password);
+ } catch(error) {
+   loginMessage.textContent = "تعذر الدخول: تحقق من البريد وكلمة المرور.";
+ }
+};
+
+onAuthStateChanged(auth, async user => {
+ if(user && user.uid === ADMIN_UID) {
+   loginBox.classList.add("hidden");
+   adminBox.classList.remove("hidden");
+   await loadSettings();
+ } else {
+   adminBox.classList.add("hidden");
+   loginBox.classList.remove("hidden");
+
+   if(user) {
+     await signOut(auth);
+     loginMessage.textContent = "هذا الحساب غير مصرح له بالإدارة.";
+   }
+ }
+});
+
+async function loadSettings(){
+ message.textContent = "جارٍ تحميل البيانات...";
+ try {
+   const snapshot = await getDoc(settingsRef);
+   if(snapshot.exists()){
+     const data = snapshot.data();
+     document.getElementById("siteName").value = data.siteName || "";
+     document.getElementById("siteDescription").value = data.siteDescription || "";
+     document.getElementById("authorBio").value = data.authorBio || "";
+     document.getElementById("logoUrl").value = data.logoUrl || "";
+   }
+   message.textContent = "تم تحميل الإعدادات.";
+ } catch(error) {
+   message.textContent = "تعذر تحميل الإعدادات. تحقق من قواعد Firestore.";
+ }
+}
+
+document.getElementById("saveBtn").onclick = async () => {
+ message.textContent = "جارٍ الحفظ...";
+ try {
+   await setDoc(settingsRef,{
+     siteName: document.getElementById("siteName").value.trim(),
+     siteDescription: document.getElementById("siteDescription").value.trim(),
+     authorBio: document.getElementById("authorBio").value.trim(),
+     logoUrl: document.getElementById("logoUrl").value.trim()
+   },{merge:true});
+
+   message.textContent = "تم حفظ التعديلات بنجاح.";
+ } catch(error) {
+   message.textContent = "فشل الحفظ. تحقق من اتصال الإنترنت وقواعد Firestore.";
+ }
+};
+
+document.getElementById("logoutBtn").onclick = async () => {
+ await signOut(auth);
+};
+</script></body>
+</html>
