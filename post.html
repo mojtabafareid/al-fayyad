@@ -1,0 +1,285 @@
+<!DOCTYPE html><html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الفياض التساب</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">  <style>
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      background: #080808;
+      color: #eee;
+      font-family: 'Cairo', sans-serif;
+      line-height: 1.9;
+    }
+
+    header {
+      padding: 22px 6%;
+      border-bottom: 1px solid #b58b35;
+      text-align: center;
+    }
+
+    .logo {
+      color: #d6ad50;
+      font-size: 27px;
+      font-weight: 800;
+    }
+
+    main {
+      width: 90%;
+      max-width: 850px;
+      margin: 45px auto;
+    }
+
+    .post-card {
+      background: #151515;
+      border: 1px solid #333;
+      border-radius: 15px;
+      padding: 30px;
+    }
+
+    .category {
+      display: inline-block;
+      color: #d6ad50;
+      border: 1px solid #8d6a25;
+      border-radius: 20px;
+      padding: 3px 15px;
+      font-size: 14px;
+    }
+
+    h1 {
+      color: #e4bd62;
+      font-size: 30px;
+      line-height: 1.6;
+      margin: 18px 0 8px;
+    }
+
+    .date {
+      color: #999;
+      font-size: 13px;
+      margin-bottom: 25px;
+    }
+
+    .content {
+      white-space: pre-wrap;
+      overflow-wrap: anywhere;
+      font-size: 17px;
+      color: #ddd;
+    }
+
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 30px;
+      border-top: 1px solid #333;
+      padding-top: 22px;
+    }
+
+    button, .back {
+      border: 0;
+      border-radius: 8px;
+      padding: 10px 17px;
+      font-family: inherit;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+    }
+
+    .back {
+      display: inline-block;
+      background: #d6ad50;
+      color: #111;
+      margin-bottom: 20px;
+    }
+
+    .share {
+      background: #292929;
+      color: #fff;
+      border: 1px solid #555;
+    }
+
+    .share:hover {
+      background: #d6ad50;
+      color: #111;
+    }
+
+    #message {
+      text-align: center;
+      padding: 50px 15px;
+      color: #d6ad50;
+    }
+
+    footer {
+      text-align: center;
+      padding: 25px;
+      color: #777;
+      border-top: 1px solid #333;
+      font-size: 13px;
+    }
+
+    @media(max-width:600px) {
+      main {
+        margin: 25px auto;
+      }
+
+      .post-card {
+        padding: 20px;
+      }
+
+      h1 {
+        font-size: 23px;
+      }
+
+      .content {
+        font-size: 15px;
+      }
+    }
+  </style></head><body><header>
+  <div class="logo">الفياض التساب</div>
+</header><main>
+  <a class="back" href="index.html">← العودة للرئيسية</a>  <div id="message">جاري تحميل المنشور...</div>  <article class="post-card" id="postCard" hidden>
+    <span class="category" id="category"></span>
+    <h1 id="title"></h1>
+    <div class="date" id="date"></div>
+    <div class="content" id="content"></div><div class="actions">
+  <button class="share" onclick="shareWhatsApp()">واتساب</button>
+  <button class="share" onclick="shareFacebook()">فيسبوك</button>
+  <button class="share" onclick="shareTelegram()">تيليجرام</button>
+  <button class="share" onclick="shareX()">X</button>
+  <button class="share" onclick="copyLink()">نسخ الرابط</button>
+</div>
+
+  </article>
+</main><footer>
+  جميع الحقوق محفوظة © الفياض التساب
+</footer><script type="module">
+  import { initializeApp }
+    from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
+
+  import {
+    getFirestore,
+    doc,
+    getDoc
+  } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+
+  const firebaseConfig = {
+    apiKey: "AIzaSyCGwt8im3TKkkfbEQP5__sqH6tp-NB-IUM",
+    authDomain: "al-fayyad.firebaseapp.com",
+    projectId: "al-fayyad",
+    storageBucket: "al-fayyad.firebasestorage.app",
+    messagingSenderId: "108693654676",
+    appId: "1:108693654676:web:a343c20c7828ed937db881"
+  };
+
+  const app = initializeApp(firebaseConfig);
+  const db = getFirestore(app);
+
+  const params = new URLSearchParams(location.search);
+  const postId = params.get("id");
+
+  const message = document.getElementById("message");
+  const postCard = document.getElementById("postCard");
+
+  async function loadPost() {
+    if (!postId) {
+      message.textContent = "لم يتم تحديد المنشور.";
+      return;
+    }
+
+    try {
+      const postRef = doc(db, "posts", postId);
+      const postSnap = await getDoc(postRef);
+
+      if (!postSnap.exists()) {
+        message.textContent = "المنشور غير موجود.";
+        return;
+      }
+
+      const post = postSnap.data();
+
+      if (post.status !== "published") {
+        message.textContent = "هذا المنشور غير متاح حالياً.";
+        return;
+      }
+
+      document.title = (post.title || "منشور") + " | الفياض التساب";
+
+      document.getElementById("title").textContent =
+        post.title || "بدون عنوان";
+
+      document.getElementById("category").textContent =
+        post.category || "عام";
+
+      document.getElementById("content").textContent =
+        post.content || "";
+
+      let dateText = "";
+
+      if (post.publishedAt) {
+        const dateValue = post.publishedAt.toDate
+          ? post.publishedAt.toDate()
+          : new Date(post.publishedAt);
+
+        if (!isNaN(dateValue.getTime())) {
+          dateText = dateValue.toLocaleDateString("ar");
+        }
+      }
+
+      document.getElementById("date").textContent = dateText;
+
+      message.hidden = true;
+      postCard.hidden = false;
+
+    } catch (error) {
+      console.error(error);
+      message.textContent =
+        "تعذر تحميل المنشور. تحقق من الاتصال بالإنترنت وحاول مرة أخرى.";
+    }
+  }
+
+  window.shareWhatsApp = function() {
+    const url = encodeURIComponent(location.href);
+    window.open("https://wa.me/?text=" + url, "_blank");
+  };
+
+  window.shareFacebook = function() {
+    const url = encodeURIComponent(location.href);
+    window.open(
+      "https://www.facebook.com/sharer/sharer.php?u=" + url,
+      "_blank"
+    );
+  };
+
+  window.shareTelegram = function() {
+    const url = encodeURIComponent(location.href);
+    window.open(
+      "https://t.me/share/url?url=" + url,
+      "_blank"
+    );
+  };
+
+  window.shareX = function() {
+    const url = encodeURIComponent(location.href);
+    window.open(
+      "https://twitter.com/intent/tweet?url=" + url,
+      "_blank"
+    );
+  };
+
+  window.copyLink = async function() {
+    try {
+      await navigator.clipboard.writeText(location.href);
+      alert("تم نسخ رابط المنشور بنجاح");
+    } catch (error) {
+      prompt("انسخ الرابط التالي:", location.href);
+    }
+  };
+
+  loadPost();
+</script></body>
+</html>
