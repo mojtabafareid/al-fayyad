@@ -1,81 +1,633 @@
 <!DOCTYPE html><html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>إدارة موقع الفياض</title>
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#101010;color:#fff;font-family:Arial,sans-serif;padding:20px}
-.container{max-width:900px;margin:auto}
-h1,h2{color:#d6ad55}
-.card{background:#1d1d1d;padding:20px;border-radius:12px;margin:20px 0}
-input,textarea,select{width:100%;padding:12px;margin:8px 0 15px;background:#292929;color:white;border:1px solid #555;border-radius:7px;font-size:16px}
-textarea{min-height:130px}
-button{padding:12px 20px;border:0;border-radius:7px;background:#d6ad55;color:#111;font-weight:bold;cursor:pointer;margin:5px}
-.danger{background:#b93636;color:white}
-.secondary{background:#555;color:white}
-.post{border:1px solid #555;padding:15px;border-radius:8px;margin:12px 0}
-.hidden{display:none}
-label{display:block;color:#ddd}
-#message{color:#d6ad55;margin:12px 0}
-</style>
-</head>
-<body>
-<div class="container"><h1>لوحة إدارة الفياض</h1>
-<div id="message"></div><div class="card" id="loginBox">
-<h2>تسجيل دخول المدير</h2>
-<label>البريد الإلكتروني</label>
-<input id="email" type="email">
-<label>كلمة المرور</label>
-<input id="password" type="password">
-<button id="loginBtn">دخول</button>
-</div><div id="dashboard" class="hidden"><div class="card">
-<h2>إعدادات الموقع</h2>
-<label>اسم الموقع</label>
-<input id="siteName">
-<label>وصف الموقع</label>
-<textarea id="siteDescription"></textarea>
-<label>نبذة الكاتب</label>
-<textarea id="authorBio"></textarea>
-<label>رابط الشعار</label>
-<input id="logoUrl">
-<button id="saveSettings">حفظ الإعدادات</button>
-</div><div class="card">
-<h2>إضافة منشور جديد</h2>
-<input type="hidden" id="postId"><label>عنوان المنشور</label>
-<input id="postTitle" placeholder="اكتب عنوان المنشور">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة تحكم الفياض</title><link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet"><style>
+:root{
+--gold:#d6ad55;
+--gold2:#f0d28b;
+--bg:#0b0b0d;
+--panel:#151518;
+--panel2:#1c1c20;
+--text:#f5f5f5;
+--muted:#999;
+--border:#29292e;
+--red:#e05252;
+--green:#38b77b;
+}
 
+*{box-sizing:border-box}
+
+body{
+margin:0;
+background:var(--bg);
+color:var(--text);
+font-family:'Cairo',sans-serif;
+}
+
+button,input,textarea,select{font-family:inherit}
+
+button{cursor:pointer}
+
+.hidden{display:none!important}
+
+/* LOGIN */
+
+.login-page{
+min-height:100vh;
+display:flex;
+align-items:center;
+justify-content:center;
+padding:20px;
+background:
+radial-gradient(circle at top,#292113 0%,transparent 40%),
+var(--bg);
+}
+
+.login-card{
+width:100%;
+max-width:420px;
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:22px;
+padding:35px;
+box-shadow:0 20px 70px #0008;
+}
+
+.logo{
+width:65px;
+height:65px;
+border-radius:18px;
+display:flex;
+align-items:center;
+justify-content:center;
+background:linear-gradient(135deg,var(--gold),#876323);
+color:#111;
+font-size:28px;
+font-weight:900;
+margin:0 auto 20px;
+}
+
+.login-card h1{
+text-align:center;
+font-size:25px;
+margin:0;
+}
+
+.login-card>p{
+text-align:center;
+color:var(--muted);
+font-size:13px;
+margin-bottom:28px;
+}
+
+label{
+display:block;
+font-size:13px;
+color:#ccc;
+margin-bottom:7px;
+}
+
+input,textarea,select{
+width:100%;
+background:#101013;
+border:1px solid var(--border);
+border-radius:10px;
+padding:13px;
+color:white;
+outline:none;
+font-size:14px;
+margin-bottom:17px;
+}
+
+input:focus,textarea:focus,select:focus{
+border-color:var(--gold);
+}
+
+.password-box{
+display:flex;
+gap:8px;
+}
+
+.password-box input{flex:1;min-width:0}
+
+.password-box button{
+height:47px;
+width:50px;
+background:var(--panel2);
+border:1px solid var(--border);
+border-radius:10px;
+color:var(--gold);
+margin-bottom:17px;
+}
+
+.gold-btn{
+background:linear-gradient(135deg,var(--gold2),var(--gold));
+border:0;
+border-radius:10px;
+padding:13px 20px;
+color:#17120a;
+font-weight:800;
+font-size:14px;
+}
+
+.login-btn{width:100%}
+
+.forgot{
+display:block;
+text-align:center;
+color:var(--gold);
+text-decoration:none;
+font-size:13px;
+margin-top:17px;
+}
+
+#message{
+font-size:13px;
+color:var(--gold);
+margin:12px 0;
+line-height:1.8;
+}
+
+/* DASHBOARD */
+
+.dashboard{
+display:flex;
+min-height:100vh;
+}
+
+.sidebar{
+width:250px;
+background:#111114;
+border-left:1px solid var(--border);
+padding:24px 16px;
+position:fixed;
+right:0;
+top:0;
+bottom:0;
+overflow-y:auto;
+z-index:5;
+}
+
+.brand{
+display:flex;
+align-items:center;
+gap:12px;
+padding:8px 10px 25px;
+border-bottom:1px solid var(--border);
+}
+
+.brand .logo{
+width:45px;
+height:45px;
+margin:0;
+font-size:21px;
+border-radius:13px;
+flex-shrink:0;
+}
+
+.brand h2{
+font-size:17px;
+margin:0;
+}
+
+.brand small{
+color:var(--muted);
+font-size:11px;
+}
+
+.nav-title{
+font-size:11px;
+color:#777;
+padding:22px 12px 8px;
+}
+
+.nav-btn{
+display:flex;
+align-items:center;
+gap:12px;
+width:100%;
+background:transparent;
+border:0;
+color:#aaa;
+padding:13px;
+border-radius:10px;
+text-align:right;
+font-size:13px;
+margin-bottom:5px;
+}
+
+.nav-btn:hover,.nav-btn.active{
+background:#2b2417;
+color:var(--gold2);
+}
+
+.nav-icon{
+font-size:18px;
+width:23px;
+text-align:center;
+}
+
+.sidebar-bottom{
+position:absolute;
+bottom:20px;
+left:16px;
+right:16px;
+border-top:1px solid var(--border);
+padding-top:15px;
+}
+
+.logout-btn{
+width:100%;
+background:#321c1c;
+color:#ff8888;
+border:0;
+border-radius:10px;
+padding:12px;
+font-family:inherit;
+}
+
+.main{
+margin-right:250px;
+width:calc(100% - 250px);
+padding:25px 30px;
+}
+
+.topbar{
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+margin-bottom:30px;
+}
+
+.topbar h1{
+font-size:23px;
+margin:0;
+}
+
+.topbar p{
+font-size:12px;
+color:var(--muted);
+margin:3px 0 0;
+}
+
+.admin-badge{
+border:1px solid #574722;
+background:#241f14;
+color:var(--gold2);
+border-radius:30px;
+padding:9px 15px;
+font-size:12px;
+}
+
+.section{display:none}
+.section.active{display:block}
+
+.section-heading{
+margin-bottom:20px;
+}
+
+.section-heading h2{
+margin:0;
+font-size:20px;
+}
+
+.section-heading p{
+color:var(--muted);
+font-size:12px;
+margin:5px 0;
+}
+
+/* STATS */
+
+.stats{
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:16px;
+margin-bottom:25px;
+}
+
+.stat-card{
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:16px;
+padding:20px;
+}
+
+.stat-card .icon{
+font-size:22px;
+margin-bottom:12px;
+}
+
+.stat-card span{
+display:block;
+color:var(--muted);
+font-size:12px;
+}
+
+.stat-card strong{
+display:block;
+font-size:27px;
+margin-top:5px;
+color:var(--gold2);
+}
+
+/* PANELS */
+
+.panel{
+background:var(--panel);
+border:1px solid var(--border);
+border-radius:16px;
+padding:22px;
+margin-bottom:20px;
+}
+
+.panel h3{
+margin:0 0 20px;
+font-size:16px;
+color:var(--gold2);
+}
+
+.form-grid{
+display:grid;
+grid-template-columns:1fr 1fr;
+gap:0 15px;
+}
+
+.full{grid-column:1/-1}
+
+textarea{
+min-height:160px;
+resize:vertical;
+line-height:1.9;
+}
+
+.actions{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+}
+
+.secondary-btn{
+background:#29292e;
+color:white;
+border:1px solid #3b3b42;
+border-radius:9px;
+padding:11px 17px;
+}
+
+.danger-btn{
+background:#491e20;
+color:#ffaaaa;
+border:0;
+border-radius:8px;
+padding:9px 13px;
+}
+
+.edit-btn{
+background:#2c281d;
+color:var(--gold2);
+border:0;
+border-radius:8px;
+padding:9px 13px;
+}
+
+/* POSTS */
+
+.posts-toolbar{
+display:flex;
+justify-content:space-between;
+gap:12px;
+flex-wrap:wrap;
+margin-bottom:15px;
+}
+
+.posts-toolbar input{
+max-width:300px;
+margin:0;
+}
+
+.post-item{
+background:#111114;
+border:1px solid var(--border);
+border-radius:12px;
+padding:16px;
+margin-bottom:12px;
+}
+
+.post-item h3{
+margin:0 0 8px;
+font-size:15px;
+}
+
+.post-info{
+font-size:12px;
+color:var(--muted);
+margin-bottom:12px;
+}
+
+.status{
+display:inline-block;
+padding:4px 10px;
+border-radius:20px;
+font-size:11px;
+margin-right:5px;
+}
+
+.status.published{
+background:#153527;
+color:#6be2a5;
+}
+
+.status.draft{
+background:#352c18;
+color:#e7c36f;
+}
+
+.post-actions{
+display:flex;
+gap:7px;
+flex-wrap:wrap;
+}
+
+.empty{
+text-align:center;
+color:var(--muted);
+padding:35px 10px;
+font-size:13px;
+}
+
+.mobile-menu{
+display:none;
+background:#25252a;
+color:var(--gold);
+border:1px solid var(--border);
+padding:9px 13px;
+border-radius:9px;
+}
+
+@media(max-width:850px){
+
+.sidebar{
+transform:translateX(100%);
+transition:.25s;
+width:260px;
+box-shadow:0 0 30px #0008;
+}
+
+.sidebar.open{transform:translateX(0)}
+
+.main{
+margin-right:0;
+width:100%;
+padding:20px 15px;
+}
+
+.mobile-menu{display:block}
+
+.topbar h1{font-size:18px}
+
+.stats{grid-template-columns:1fr 1fr}
+
+.stat-card:last-child{grid-column:1/-1}
+
+.form-grid{grid-template-columns:1fr}
+
+.full{grid-column:auto}
+
+.sidebar-bottom{position:static;margin-top:35px}
+
+}
+
+@media(max-width:420px){
+.stats{gap:9px}
+.stat-card{padding:14px}
+.stat-card strong{font-size:23px}
+.login-card{padding:25px 20px}
+}
+</style></head><body><!-- LOGIN --><div id="loginPage" class="login-page">
+<div class="login-card"><div class="logo">ف</div><h1>الفياض</h1>
+<p>لوحة التحكم والإدارة الإعلامية</p><label>البريد الإلكتروني</label>
+<input id="email" type="email" placeholder="أدخل بريد المدير">
+
+<label>كلمة المرور</label>
+
+<div class="password-box">
+<input id="password" type="password" placeholder="أدخل كلمة المرور">
+<button type="button" id="togglePassword">👁</button>
+</div><button class="gold-btn login-btn" id="loginBtn">تسجيل الدخول</button>
+
+<a href="#" class="forgot" id="forgotPassword">نسيت كلمة المرور؟</a>
+
+<div id="message"></div></div>
+</div><!-- DASHBOARD --><div id="dashboard" class="dashboard hidden"><aside class="sidebar" id="sidebar"><div class="brand">
+<div class="logo">ف</div>
+<div>
+<h2>الفياض</h2>
+<small>نظام الإدارة الإعلامية</small>
+</div>
+</div><div class="nav-title">القائمة الرئيسية</div><button class="nav-btn active" data-section="home">
+<span class="nav-icon">⌂</span> الرئيسية
+</button><button class="nav-btn" data-section="posts">
+<span class="nav-icon">▤</span> إدارة المنشورات
+</button><button class="nav-btn" data-section="settings">
+<span class="nav-icon">⚙</span> إعدادات الموقع
+</button><div class="nav-title">روابط الموقع</div><a href="index.html" target="_blank" style="text-decoration:none">
+<button class="nav-btn" style="width:100%">
+<span class="nav-icon">↗</span> معاينة الموقع
+</button>
+</a><div class="sidebar-bottom">
+<button class="logout-btn" id="logoutBtn">⇥ تسجيل الخروج</button>
+</div></aside><main class="main"><header class="topbar">
+<div style="display:flex;align-items:center;gap:12px">
+<button class="mobile-menu" id="mobileMenu">☰</button>
+<div>
+<h1 id="pageTitle">الرئيسية</h1>
+<p>مرحباً بك في لوحة إدارة موقع الفياض</p>
+</div>
+</div>
+<div class="admin-badge">● المدير</div>
+</header><!-- HOME --><section class="section active" id="home"><div class="section-heading">
+<h2>نظرة عامة</h2>
+<p>ملخص محتوى الموقع وحالة المنشورات.</p>
+</div><div class="stats"><div class="stat-card">
+<div class="icon">▤</div>
+<span>إجمالي المنشورات</span>
+<strong id="totalPosts">0</strong>
+</div><div class="stat-card">
+<div class="icon">✓</div>
+<span>المنشورات المنشورة</span>
+<strong id="publishedPosts">0</strong>
+</div><div class="stat-card">
+<div class="icon">◷</div>
+<span>المسودات</span>
+<strong id="draftPosts">0</strong>
+</div></div><div class="panel">
+<h3>أحدث المنشورات</h3>
+<div id="recentPosts" class="empty">جاري تحميل البيانات...</div>
+</div></section><!-- POSTS --><section class="section" id="posts"><div class="section-heading">
+<h2>إدارة المنشورات</h2>
+<p>أضف المقالات وحررها وتحكم في نشرها.</p>
+</div><div class="panel"><h3 id="formHeading">إضافة منشور جديد</h3><input type="hidden" id="postId"><div class="form-grid"><div class="full">
+<label>عنوان المنشور</label>
+<input id="postTitle" placeholder="اكتب عنواناً جذاباً للمنشور">
+</div><div>
 <label>القسم</label>
 <select id="postCategory">
-
 <option value="شخصيات">شخصيات</option>
 <option value="كرة القدم">كرة القدم</option>
 <option value="مقالات إعلامية">مقالات إعلامية</option>
 <option value="آراء وتحليلات">آراء وتحليلات</option>
-</select><label>محتوى المنشور</label>
-
-<textarea id="postContent" placeholder="اكتب محتوى المنشور هنا"></textarea><label>حالة المنشور</label>
+</select>
+</div><div>
+<label>حالة المنشور</label>
 <select id="postStatus">
-
 <option value="draft">مسودة</option>
-<option value="published">منشور</option>
-</select><button id="savePost">حفظ المنشور</button>
-<button class="secondary" id="clearForm">منشور جديد / إلغاء التعديل</button>
+<option value="published">نشر الآن</option>
+</select>
+</div><div class="full">
+<label>محتوى المنشور</label>
+<textarea id="postContent" placeholder="اكتب محتوى المقال هنا..."></textarea>
+</div></div><div class="actions">
+<button class="gold-btn" id="savePost">حفظ المنشور</button>
+<button class="secondary-btn" id="clearForm">إلغاء / منشور جديد</button>
+</div></div><div class="panel">
+<h3>كل المنشورات</h3><div class="posts-toolbar">
+<input id="searchPosts" placeholder="ابحث عن منشور...">
+<select id="filterPosts" style="max-width:180px;margin:0">
+<option value="all">كل المنشورات</option>
+<option value="published">المنشورة</option>
+<option value="draft">المسودات</option>
+</select>
+</div><div id="postsList" class="empty">جاري تحميل المنشورات...</div>
+</div></section><!-- SETTINGS --><section class="section" id="settings"><div class="section-heading">
+<h2>إعدادات الموقع</h2>
+<p>تحكم في هوية الموقع ومعلومات الكاتب.</p>
+</div><div class="panel"><h3>الهوية والمعلومات</h3><label>اسم الموقع</label>
+<input id="siteName" placeholder="اسم الموقع">
 
-</div><div class="card">
-<h2>المنشورات الموجودة</h2>
-<div id="postsList">جاري تحميل المنشورات...</div>
-</div><button class="danger" id="logoutBtn">تسجيل الخروج</button>
+<label>وصف الموقع</label>
 
-</div>
+<textarea id="siteDescription" placeholder="وصف الموقع"></textarea><label>نبذة الكاتب</label>
+
+<textarea id="authorBio" placeholder="اكتب نبذة عن الكاتب"></textarea><label>رابط الشعار</label>
+<input id="logoUrl" placeholder="رابط صورة الشعار">
+
+<button class="gold-btn" id="saveSettings">حفظ الإعدادات</button>
+
+</div></section><div id="dashboardMessage" style="color:var(--gold);font-size:13px;margin:15px 0"></div></main>
 </div><script type="module">
+
 import {initializeApp} from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 
 import {
 getAuth,
 signInWithEmailAndPassword,
 onAuthStateChanged,
-signOut
+signOut,
+sendPasswordResetEmail
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 
 import {
@@ -91,112 +643,227 @@ deleteDoc,
 serverTimestamp
 } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 
-const firebaseConfig = {
-apiKey: "AIzaSyCGwt8im3TKkkfbEQP5__sqH6tp-NB-IUM",
-authDomain: "al-fayyad.firebaseapp.com",
-projectId: "al-fayyad",
-storageBucket: "al-fayyad.firebasestorage.app",
-messagingSenderId: "108693654676",
-appId: "1:108693654676:web:a343c20c7828ed937db881"
+const firebaseConfig={
+apiKey:"AIzaSyCGwt8im3TKkkfbEQP5__sqH6tp-NB-IUM",
+authDomain:"al-fayyad.firebaseapp.com",
+projectId:"al-fayyad",
+storageBucket:"al-fayyad.firebasestorage.app",
+messagingSenderId:"108693654676",
+appId:"1:108693654676:web:a343c20c7828ed937db881"
 };
 
-const ADMIN_UID = "MpyfgZQRHdXYcAWJ8yYqu0K4GY33";
+const ADMIN_UID="MpyfgZQRHdXYcAWJ8yYqu0K4GY33";
 
-const app = initializeApp(firebaseConfig);
-const auth = getAuth(app);
-const db = getFirestore(app);
+const app=initializeApp(firebaseConfig);
+const auth=getAuth(app);
+const db=getFirestore(app);
 
-const $ = id => document.getElementById(id);
+const $=id=>document.getElementById(id);
 
-function message(text){
-$("message").textContent = text;
+let allPosts=[];
+
+function showMessage(text){
+$("message").textContent=text;
 }
 
-$("loginBtn").addEventListener("click", async()=>{
+function dashboardMessage(text){
+$("dashboardMessage").textContent=text;
+}
+
+// إظهار وإخفاء كلمة المرور
+
+$("togglePassword").addEventListener("click",()=>{
+const input=$("password");
+input.type=input.type==="password"?"text":"password";
+$("togglePassword").textContent=input.type==="password"?"👁":"🙈";
+});
+
+// تسجيل الدخول
+
+$("loginBtn").addEventListener("click",async()=>{
 try{
+$("loginBtn").disabled=true;
 await signInWithEmailAndPassword(
 auth,
 $("email").value.trim(),
 $("password").value
 );
-message("تم تسجيل الدخول");
+showMessage("تم تسجيل الدخول");
 }catch(error){
-message("تعذر تسجيل الدخول: "+error.message);
+showMessage("تعذر تسجيل الدخول: "+error.message);
+}finally{
+$("loginBtn").disabled=false;
 }
 });
 
-onAuthStateChanged(auth, async(user)=>{
-if(user && user.uid === ADMIN_UID){
-$("loginBox").classList.add("hidden");
-$("dashboard").classList.remove("hidden");
-await loadSettings();
-await loadPosts();
-}else{
-$("dashboard").classList.add("hidden");
-$("loginBox").classList.remove("hidden");
-if(user){
-message("هذا الحساب ليس حساب المدير المعتمد");
-await signOut(auth);
-}
-}
-});
+// نسيت كلمة المرور
 
-$("logoutBtn").addEventListener("click",()=>signOut(auth));
+$("forgotPassword").addEventListener("click",async(e)=>{
+e.preventDefault();
 
-async function loadSettings(){
-try{
-const snap = await getDoc(doc(db,"siteSettings","main"));
-if(snap.exists()){
-const data = snap.data();
-$("siteName").value = data.siteName || "";
-$("siteDescription").value = data.siteDescription || "";
-$("authorBio").value = data.authorBio || "";
-$("logoUrl").value = data.logoUrl || "";
-}
-}catch(error){
-message("خطأ في تحميل الإعدادات: "+error.message);
-}
-}
+const email=$("email").value.trim();
 
-$("saveSettings").addEventListener("click",async()=>{
-try{
-await setDoc(doc(db,"siteSettings","main"),{
-siteName:$("siteName").value.trim(),
-siteDescription:$("siteDescription").value.trim(),
-authorBio:$("authorBio").value.trim(),
-logoUrl:$("logoUrl").value.trim()
-},{merge:true});
-message("تم حفظ إعدادات الموقع");
-}catch(error){
-message("تعذر الحفظ: "+error.message);
-}
-});
-
-function clearForm(){
-$("postId").value = "";
-$("postTitle").value = "";
-$("postContent").value = "";
-$("postCategory").value = "شخصيات";
-$("postStatus").value = "draft";
-$("savePost").textContent = "حفظ المنشور";
-}
-
-$("clearForm").addEventListener("click",clearForm);
-
-$("savePost").addEventListener("click",async()=>{
-const id = $("postId").value;
-const title = $("postTitle").value.trim();
-const content = $("postContent").value.trim();
-const category = $("postCategory").value;
-const status = $("postStatus").value;
-
-if(!title || !content){
-message("اكتب عنوان المنشور ومحتواه أولاً");
+if(!email){
+showMessage("اكتب بريدك الإلكتروني أولاً");
+$("email").focus();
 return;
 }
 
 try{
-const data = {
+await sendPasswordResetEmail(auth,email);
+showMessage("إذا كان البريد مسجلاً، فستصلك رسالة استعادة كلمة المرور. افحص البريد والرسائل غير المرغوب فيها.");
+}catch(error){
+showMessage("تعذر إرسال الرسالة: "+error.message);
+}
+});
+
+// التحقق من المدير
+
+onAuthStateChanged(auth,async(user)=>{
+
+if(user&&user.uid===ADMIN_UID){
+
+$("loginPage").classList.add("hidden");
+$("dashboard").classList.remove("hidden");
+
+await loadSettings();
+await loadPosts();
+
+}else{
+
+$("dashboard").classList.add("hidden");
+$("loginPage").classList.remove("hidden");
+
+if(user){
+showMessage("هذا الحساب ليس حساب المدير المعتمد");
+await signOut(auth);
+}
+}
+
+});
+
+// تسجيل الخروج
+
+$("logoutBtn").addEventListener("click",async()=>{
+await signOut(auth);
+});
+
+// التنقل بين الأقسام
+
+document.querySelectorAll(".nav-btn[data-section]").forEach(btn=>{
+
+btn.addEventListener("click",()=>{
+
+document.querySelectorAll(".nav-btn[data-section]").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+
+document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+
+const section=btn.dataset.section;
+$(section).classList.add("active");
+
+const titles={
+home:"الرئيسية",
+posts:"إدارة المنشورات",
+settings:"إعدادات الموقع"
+};
+
+$("pageTitle").textContent=titles[section];
+
+$("sidebar").classList.remove("open");
+
+});
+
+});
+
+// قائمة الهاتف
+
+$("mobileMenu").addEventListener("click",()=>{
+$("sidebar").classList.toggle("open");
+});
+
+// تحميل الإعدادات
+
+async function loadSettings(){
+
+try{
+
+const snap=await getDoc(doc(db,"siteSettings","main"));
+
+if(snap.exists()){
+
+const data=snap.data();
+
+$("siteName").value=data.siteName||"";
+$("siteDescription").value=data.siteDescription||"";
+$("authorBio").value=data.authorBio||"";
+$("logoUrl").value=data.logoUrl||"";
+
+}
+
+}catch(error){
+dashboardMessage("خطأ في تحميل الإعدادات: "+error.message);
+}
+
+}
+
+// حفظ الإعدادات
+
+$("saveSettings").addEventListener("click",async()=>{
+
+try{
+
+await setDoc(doc(db,"siteSettings","main"),{
+
+siteName:$("siteName").value.trim(),
+siteDescription:$("siteDescription").value.trim(),
+authorBio:$("authorBio").value.trim(),
+logoUrl:$("logoUrl").value.trim()
+
+},{merge:true});
+
+dashboardMessage("تم حفظ إعدادات الموقع بنجاح");
+
+}catch(error){
+dashboardMessage("تعذر الحفظ: "+error.message);
+}
+
+});
+
+// تفريغ النموذج
+
+function clearForm(){
+
+$("postId").value="";
+$("postTitle").value="";
+$("postContent").value="";
+$("postCategory").value="شخصيات";
+$("postStatus").value="draft";
+$("savePost").textContent="حفظ المنشور";
+$("formHeading").textContent="إضافة منشور جديد";
+
+}
+
+$("clearForm").addEventListener("click",clearForm);
+
+// حفظ منشور
+
+$("savePost").addEventListener("click",async()=>{
+
+const id=$("postId").value;
+const title=$("postTitle").value.trim();
+const content=$("postContent").value.trim();
+const category=$("postCategory").value;
+const status=$("postStatus").value;
+
+if(!title||!content){
+dashboardMessage("يرجى كتابة عنوان المنشور ومحتواه");
+return;
+}
+
+try{
+
+const data={
 title,
 content,
 category,
@@ -205,89 +872,203 @@ updatedAt:serverTimestamp()
 };
 
 if(id){
+
 await updateDoc(doc(db,"posts",id),data);
-message("تم تعديل المنشور بنجاح");
+dashboardMessage("تم تعديل المنشور بنجاح");
+
 }else{
-data.createdAt = serverTimestamp();
+
+data.createdAt=serverTimestamp();
+
 await addDoc(collection(db,"posts"),data);
-message("تمت إضافة المنشور بنجاح");
+dashboardMessage("تمت إضافة المنشور بنجاح");
+
 }
 
 clearForm();
 await loadPosts();
 
 }catch(error){
-message("حدث خطأ أثناء حفظ المنشور: "+error.message);
+dashboardMessage("خطأ أثناء حفظ المنشور: "+error.message);
 }
+
 });
 
+// تحميل المنشورات
+
 async function loadPosts(){
+
 try{
-const snapshot = await getDocs(collection(db,"posts"));
-const list = $("postsList");
-list.innerHTML = "";
 
-if(snapshot.empty){
-list.textContent = "لا توجد منشورات حتى الآن";
-return;
-}
+const snapshot=await getDocs(collection(db,"posts"));
 
-const posts = snapshot.docs.map(item=>({
+allPosts=snapshot.docs.map(item=>({
 id:item.id,
 ...item.data()
 }));
 
-posts.sort((a,b)=>{
-const ta = a.createdAt?.toMillis?.() || 0;
-const tb = b.createdAt?.toMillis?.() || 0;
+allPosts.sort((a,b)=>{
+const ta=a.createdAt?.toMillis?.()||0;
+const tb=b.createdAt?.toMillis?.()||0;
 return tb-ta;
 });
 
-posts.forEach(post=>{
-const box = document.createElement("div");
-box.className = "post";
+updateStats();
+renderPosts();
 
-const title = document.createElement("h3");
-title.textContent = post.title || "بدون عنوان";
+}catch(error){
 
-const details = document.createElement("p");
-details.textContent =
-"القسم: "+(post.category || "")+
-" | الحالة: "+(post.status === "published" ? "منشور" : "مسودة");
+$("postsList").textContent="تعذر تحميل المنشورات: "+error.message;
+$("recentPosts").textContent="تعذر تحميل البيانات";
 
-const edit = document.createElement("button");
-edit.textContent = "تعديل";
+}
+
+}
+
+// الإحصائيات
+
+function updateStats(){
+
+const published=allPosts.filter(p=>p.status==="published").length;
+const drafts=allPosts.filter(p=>p.status==="draft").length;
+
+$("totalPosts").textContent=allPosts.length;
+$("publishedPosts").textContent=published;
+$("draftPosts").textContent=drafts;
+
+const recent=allPosts.slice(0,5);
+
+$("recentPosts").innerHTML="";
+
+if(!recent.length){
+$("recentPosts").textContent="لا توجد منشورات حتى الآن";
+return;
+}
+
+recent.forEach(post=>{
+
+const item=document.createElement("div");
+item.className="post-item";
+
+const title=document.createElement("h3");
+title.textContent=post.title||"بدون عنوان";
+
+const info=document.createElement("div");
+info.className="post-info";
+info.textContent=post.category||"";
+
+const badge=document.createElement("span");
+badge.className="status "+(post.status==="published"?"published":"draft");
+badge.textContent=post.status==="published"?"منشور":"مسودة";
+
+item.append(title,info,badge);
+$("recentPosts").appendChild(item);
+
+});
+
+}
+
+// عرض المنشورات
+
+function renderPosts(){
+
+const list=$("postsList");
+list.innerHTML="";
+
+const query=$("searchPosts").value.trim().toLowerCase();
+const filter=$("filterPosts").value;
+
+const filtered=allPosts.filter(post=>{
+
+const title=(post.title||"").toLowerCase();
+const content=(post.content||"").toLowerCase();
+
+const matchesSearch=title.includes(query)||content.includes(query);
+const matchesFilter=filter==="all"||post.status===filter;
+
+return matchesSearch&&matchesFilter;
+
+});
+
+if(!filtered.length){
+list.textContent="لا توجد منشورات مطابقة";
+list.className="empty";
+return;
+}
+
+list.className="";
+
+filtered.forEach(post=>{
+
+const box=document.createElement("div");
+box.className="post-item";
+
+const title=document.createElement("h3");
+title.textContent=post.title||"بدون عنوان";
+
+const info=document.createElement("div");
+info.className="post-info";
+info.textContent="القسم: "+(post.category||"غير محدد");
+
+const badge=document.createElement("span");
+badge.className="status "+(post.status==="published"?"published":"draft");
+badge.textContent=post.status==="published"?"منشور":"مسودة";
+
+const actions=document.createElement("div");
+actions.className="post-actions";
+
+const edit=document.createElement("button");
+edit.className="edit-btn";
+edit.textContent="تعديل";
+
 edit.addEventListener("click",()=>{
-$("postId").value = post.id;
-$("postTitle").value = post.title || "";
-$("postContent").value = post.content || "";
-$("postCategory").value = post.category || "شخصيات";
-$("postStatus").value = post.status || "draft";
-$("savePost").textContent = "حفظ التعديلات";
-window.scrollTo({top:0,behavior:"smooth"});
+
+$("postId").value=post.id;
+$("postTitle").value=post.title||"";
+$("postContent").value=post.content||"";
+$("postCategory").value=post.category||"شخصيات";
+$("postStatus").value=post.status||"draft";
+
+$("savePost").textContent="حفظ التعديلات";
+$("formHeading").textContent="تعديل المنشور";
+
+$("posts").scrollIntoView({behavior:"smooth"});
+
 });
 
-const remove = document.createElement("button");
-remove.textContent = "حذف";
-remove.className = "danger";
+const remove=document.createElement("button");
+remove.className="danger-btn";
+remove.textContent="حذف";
+
 remove.addEventListener("click",async()=>{
-if(!confirm("هل تريد حذف هذا المنشور؟")) return;
+
+if(!confirm("هل أنت متأكد من حذف المنشور؟"))return;
+
 try{
+
 await deleteDoc(doc(db,"posts",post.id));
-message("تم حذف المنشور");
+dashboardMessage("تم حذف المنشور بنجاح");
 await loadPosts();
+
 }catch(error){
-message("تعذر الحذف: "+error.message);
+dashboardMessage("تعذر حذف المنشور: "+error.message);
 }
+
 });
 
-box.append(title,details,edit,remove);
+actions.append(edit,remove);
+box.append(title,info,badge,actions);
+
 list.appendChild(box);
+
 });
 
-}catch(error){
-$("postsList").textContent = "تعذر تحميل المنشورات: "+error.message;
 }
-}
+
+// البحث والتصفية
+
+$("searchPosts").addEventListener("input",renderPosts);
+$("filterPosts").addEventListener("change",renderPosts);
+
 </script></body>
 </html>
