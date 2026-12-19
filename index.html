@@ -909,7 +909,9 @@ body.dark-mode {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after {
+  *,
+  *::before,
+  *::after {
     scroll-behavior: auto !important;
     transition-duration: .01ms !important;
   }
@@ -973,8 +975,8 @@ body.dark-mode {
         </h1>
 
         <p id="siteDescription">
-          مساحة أدبية وإعلامية تجمع الفكر والتحليل والإبداع،
-          وتفتح نافذة على الشخصيات والأحداث والأفكار.
+          مساحة أدبية وإعلامية تجمع الفكر والإبداع،
+          وتفتح نافذة على الشخصيات والرياضة والإعلام.
         </p>
 
         <a href="#articles" class="hero-btn">
@@ -1010,6 +1012,7 @@ body.dark-mode {
       >
     </div>
 
+    <!-- CATEGORIES -->
     <div class="filters" id="categories">
 
       <button class="filter-btn active"
@@ -1023,18 +1026,13 @@ body.dark-mode {
       </button>
 
       <button class="filter-btn"
-        onclick="filterCategory('كرة القدم', this)">
-        كرة القدم
+        onclick="filterCategory('رياضة', this)">
+        رياضة
       </button>
 
       <button class="filter-btn"
         onclick="filterCategory('مقالات إعلامية', this)">
         مقالات إعلامية
-      </button>
-
-      <button class="filter-btn"
-        onclick="filterCategory('آراء وتحليلات', this)">
-        آراء وتحليلات
       </button>
 
     </div>
@@ -1079,7 +1077,7 @@ body.dark-mode {
         <h2>عن الفياض الأدبي</h2>
 
         <p id="authorBio">
-          منصة تهتم بالأدب والإعلام والشخصيات والآراء والتحليلات،
+          منصة تهتم بالأدب والإعلام والشخصيات والرياضة،
           وتسعى إلى تقديم محتوى هادف يجمع بين المعرفة وجمال التعبير.
         </p>
       </div>
@@ -1103,7 +1101,7 @@ body.dark-mode {
         </div>
 
         <p class="footer-description">
-          مساحة للفكر والإبداع والتحليل، حيث تلتقي الكلمة بالمعنى.
+          مساحة للفكر والإبداع والمعرفة، حيث تلتقي الكلمة بالمعنى.
         </p>
       </div>
 
@@ -1140,7 +1138,6 @@ import {
   onSnapshot
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-
 /* FIREBASE CONFIG */
 
 const firebaseConfig = {
@@ -1157,7 +1154,6 @@ const db = getFirestore(app);
 
 let allPosts = [];
 let currentCategory = "الكل";
-
 
 /* SETTINGS */
 
@@ -1198,7 +1194,6 @@ function loadSettings() {
   });
 
 }
-
 
 /* LOAD POSTS */
 
@@ -1241,7 +1236,6 @@ async function loadPosts() {
 
 }
 
-
 /* DATE */
 
 function getPostTime(post) {
@@ -1267,7 +1261,6 @@ function getPostTime(post) {
 
 }
 
-
 function postDate(post) {
 
   const time = getPostTime(post);
@@ -1281,7 +1274,6 @@ function postDate(post) {
   });
 
 }
-
 
 /* FILTER CATEGORY */
 
@@ -1298,7 +1290,6 @@ window.filterCategory = function(category, button) {
   renderPosts();
 
 };
-
 
 /* RENDER POSTS */
 
@@ -1330,7 +1321,6 @@ window.renderPosts = function() {
 
   });
 
-
   if (filteredPosts.length === 0) {
 
     grid.innerHTML = `
@@ -1342,7 +1332,6 @@ window.renderPosts = function() {
 
     return;
   }
-
 
   grid.innerHTML = filteredPosts.map((post) => {
 
@@ -1425,7 +1414,6 @@ window.renderPosts = function() {
 
 };
 
-
 /* ESCAPE HTML */
 
 function escapeHTML(value) {
@@ -1446,7 +1434,6 @@ function escapeHTML(value) {
 
 }
 
-
 /* MOBILE MENU */
 
 window.toggleMenu = function() {
@@ -1457,7 +1444,6 @@ window.toggleMenu = function() {
     .toggle("show");
 
 };
-
 
 document.querySelectorAll("#navLinks a").forEach((link) => {
 
@@ -1472,7 +1458,6 @@ document.querySelectorAll("#navLinks a").forEach((link) => {
 
 });
 
-
 /* START */
 
 document.getElementById("year").textContent =
@@ -1482,7 +1467,6 @@ loadSettings();
 loadPosts();
 
 </script>
-
 
 <!-- THEME SYSTEM -->
 <script>
@@ -1498,9 +1482,7 @@ loadPosts();
 
 })();
 
-
 const themeToggle = document.getElementById("themeToggle");
-
 
 function applyTheme(theme) {
 
@@ -1521,14 +1503,12 @@ function applyTheme(theme) {
 
 }
 
-
 // تهيئة الزر حسب الوضع الحالي
 applyTheme(
   document.body.classList.contains("dark-mode")
     ? "dark"
     : "light"
 );
-
 
 // التبديل عند الضغط
 themeToggle.addEventListener("click", () => {
