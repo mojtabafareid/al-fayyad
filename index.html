@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="الفياض الأدبي - مساحة للفكر والإبداع">
 <title>الفياض الأدبي</title>
 
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
@@ -43,7 +44,7 @@ body {
   font-family: 'Cairo', sans-serif;
   background: var(--bg);
   color: var(--text);
-  transition: .3s;
+  transition: background .3s, color .3s;
 }
 
 a {
@@ -90,4 +91,1109 @@ header {
   height: 48px;
   border-radius: 15px;
   background: var(--primary);
-  color: white
+  color: white;
+  display: grid;
+  place-items: center;
+  font-size: 23px;
+}
+
+.logo h2 {
+  font-size: 20px;
+  font-weight: 900;
+  color: var(--text);
+}
+
+.logo span {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+  font-weight: 500;
+}
+
+.nav-links {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+}
+
+.nav-links a {
+  color: var(--muted);
+  font-size: 14px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.nav-links a:hover {
+  color: var(--primary);
+}
+
+.nav-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+.icon-btn {
+  width: 42px;
+  height: 42px;
+  border: 1px solid var(--border);
+  border-radius: 13px;
+  background: var(--bg);
+  color: var(--text);
+  cursor: pointer;
+  font-size: 17px;
+}
+
+.menu-btn {
+  display: none;
+}
+
+/* HERO */
+
+.hero {
+  padding: 75px 0 65px;
+  background:
+    radial-gradient(circle at 10% 20%, rgba(18,107,112,.10), transparent 30%),
+    radial-gradient(circle at 90% 80%, rgba(196,154,98,.12), transparent 30%),
+    var(--surface);
+  border-bottom: 1px solid var(--border);
+}
+
+.hero-content {
+  display: grid;
+  grid-template-columns: 1.3fr .7fr;
+  align-items: center;
+  gap: 45px;
+}
+
+.hero-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 8px 16px;
+  border-radius: 30px;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 13px;
+  font-weight: 800;
+  margin-bottom: 20px;
+}
+
+.hero h1 {
+  font-size: clamp(32px, 5vw, 54px);
+  line-height: 1.5;
+  font-weight: 900;
+  margin-bottom: 17px;
+}
+
+.hero h1 span {
+  color: var(--primary);
+}
+
+.hero p {
+  color: var(--muted);
+  line-height: 2.1;
+  font-size: 15px;
+  max-width: 600px;
+}
+
+.hero-buttons {
+  display: flex;
+  gap: 12px;
+  margin-top: 27px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 13px 23px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: 800;
+  display: inline-flex;
+  align-items: center;
+  gap: 9px;
+  cursor: pointer;
+  border: none;
+  transition: .25s;
+}
+
+.btn-primary {
+  background: var(--primary);
+  color: white;
+}
+
+.btn-primary:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.btn-outline {
+  border: 1px solid var(--border);
+  color: var(--text);
+  background: var(--surface);
+}
+
+.hero-art {
+  min-height: 280px;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+
+.art-box {
+  width: 230px;
+  height: 230px;
+  border-radius: 45px;
+  background: var(--primary-light);
+  display: grid;
+  place-items: center;
+  transform: rotate(-8deg);
+}
+
+.art-box i {
+  font-size: 100px;
+  color: var(--primary);
+  transform: rotate(8deg);
+}
+
+.art-decoration {
+  position: absolute;
+  width: 75px;
+  height: 75px;
+  border-radius: 22px;
+  background: var(--accent);
+  opacity: .8;
+  bottom: 15px;
+  right: 20px;
+  transform: rotate(15deg);
+}
+
+/* SECTIONS */
+
+.section {
+  padding: 65px 0;
+}
+
+.section-heading {
+  display: flex;
+  align-items: end;
+  justify-content: space-between;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.section-heading h2 {
+  font-size: 27px;
+  font-weight: 900;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.heading-line {
+  width: 48px;
+  height: 4px;
+  border-radius: 10px;
+  background: var(--accent);
+  margin-top: 12px;
+}
+
+/* CATEGORIES */
+
+.categories {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 15px;
+  margin-bottom: 30px;
+}
+
+.category {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 20px 15px;
+  border-radius: 17px;
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.category:hover,
+.category.active {
+  border-color: var(--primary);
+  transform: translateY(-3px);
+  box-shadow: var(--shadow);
+}
+
+.category-icon {
+  width: 43px;
+  height: 43px;
+  border-radius: 13px;
+  background: var(--primary-light);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  font-size: 18px;
+}
+
+.category h3 {
+  font-size: 13px;
+  font-weight: 800;
+}
+
+/* SEARCH */
+
+.search-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  padding: 5px 17px;
+  border-radius: 14px;
+  max-width: 430px;
+  margin-bottom: 28px;
+}
+
+.search-box i {
+  color: var(--muted);
+}
+
+.search-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: var(--text);
+  padding: 12px 0;
+  font-size: 14px;
+}
+
+/* POSTS */
+
+.posts-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 23px;
+}
+
+.post-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 19px;
+  overflow: hidden;
+  transition: .3s;
+}
+
+.post-card:hover {
+  transform: translateY(-6px);
+  box-shadow: var(--shadow);
+}
+
+.post-image {
+  height: 205px;
+  background: var(--primary-light);
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+}
+
+.post-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.post-image i {
+  font-size: 55px;
+  color: var(--primary);
+  opacity: .5;
+}
+
+.post-body {
+  padding: 20px;
+}
+
+.post-category {
+  display: inline-block;
+  padding: 5px 12px;
+  border-radius: 20px;
+  background: var(--primary-light);
+  color: var(--primary);
+  font-size: 11px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.post-body h3 {
+  font-size: 17px;
+  line-height: 1.8;
+  font-weight: 900;
+  margin-bottom: 10px;
+}
+
+.post-body p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+  margin-bottom: 17px;
+}
+
+.post-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--border);
+  padding-top: 14px;
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.read-more {
+  color: var(--primary);
+  font-weight: 900;
+}
+
+/* ABOUT */
+
+.about-box {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 23px;
+  padding: 35px;
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 25px;
+}
+
+.about-box h2 {
+  font-size: 24px;
+  margin-bottom: 12px;
+}
+
+.about-box p {
+  color: var(--muted);
+  line-height: 2;
+  font-size: 14px;
+}
+
+.about-icon {
+  width: 100px;
+  height: 100px;
+  background: var(--primary-light);
+  color: var(--primary);
+  display: grid;
+  place-items: center;
+  border-radius: 25px;
+  font-size: 43px;
+}
+
+/* FOOTER */
+
+footer {
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  padding: 35px 0;
+}
+
+.footer-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  flex-wrap: wrap;
+}
+
+.footer-content p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.footer-social {
+  display: flex;
+  gap: 12px;
+}
+
+.footer-social a {
+  width: 38px;
+  height: 38px;
+  border-radius: 12px;
+  background: var(--bg);
+  display: grid;
+  place-items: center;
+  color: var(--primary);
+}
+
+/* STATES */
+
+.loading,
+.empty-state {
+  text-align: center;
+  padding: 55px 15px;
+  color: var(--muted);
+  grid-column: 1/-1;
+}
+
+.loading i,
+.empty-state i {
+  font-size: 35px;
+  color: var(--primary);
+  margin-bottom: 15px;
+}
+
+/* MOBILE */
+
+@media(max-width:900px) {
+  .hero-content {
+    grid-template-columns: 1fr .6fr;
+  }
+
+  .categories {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .posts-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media(max-width:650px) {
+  .navbar {
+    min-height: 68px;
+  }
+
+  .logo h2 {
+    font-size: 17px;
+  }
+
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: 68px;
+    right: 0;
+    left: 0;
+    background: var(--surface);
+    border-bottom: 1px solid var(--border);
+    padding: 20px 5%;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 18px;
+  }
+
+  .nav-links.show {
+    display: flex;
+  }
+
+  .menu-btn {
+    display: grid;
+    place-items: center;
+  }
+
+  .hero {
+    padding: 48px 0;
+  }
+
+  .hero-content {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 15px;
+  }
+
+  .hero p {
+    margin: auto;
+  }
+
+  .hero-buttons {
+    justify-content: center;
+  }
+
+  .hero-art {
+    min-height: 190px;
+  }
+
+  .art-box {
+    width: 155px;
+    height: 155px;
+    border-radius: 30px;
+  }
+
+  .art-box i {
+    font-size: 70px;
+  }
+
+  .art-decoration {
+    width: 50px;
+    height: 50px;
+  }
+
+  .section {
+    padding: 45px 0;
+  }
+
+  .section-heading h2 {
+    font-size: 22px;
+  }
+
+  .categories {
+    gap: 10px;
+  }
+
+  .category {
+    padding: 13px 10px;
+    gap: 8px;
+  }
+
+  .category h3 {
+    font-size: 11px;
+  }
+
+  .posts-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .post-image {
+    height: 210px;
+  }
+
+  .about-box {
+    grid-template-columns: 1fr;
+    text-align: center;
+    padding: 25px;
+  }
+
+  .about-icon {
+    margin: auto;
+    grid-row: 1;
+  }
+
+  .footer-content {
+    justify-content: center;
+    text-align: center;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+
+    <a href="#" class="logo">
+      <div class="logo-icon">
+        <i class="fa-solid fa-feather-pointed"></i>
+      </div>
+
+      <div>
+        <h2 id="siteName">الفياض الأدبي</h2>
+        <span>مساحة للفكر والإبداع</span>
+      </div>
+    </a>
+
+    <nav class="nav-links" id="navLinks">
+      <a href="#">الرئيسية</a>
+      <a href="#posts">المقالات</a>
+      <a href="#categories">الأقسام</a>
+      <a href="#about">عن الموقع</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn" id="themeBtn" aria-label="تغيير المظهر">
+        <i class="fa-solid fa-moon"></i>
+      </button>
+
+      <button class="icon-btn menu-btn" id="menuBtn" aria-label="القائمة">
+        <i class="fa-solid fa-bars"></i>
+      </button>
+    </div>
+
+  </div>
+</header>
+
+<main>
+
+<section class="hero">
+  <div class="container hero-content">
+
+    <div>
+      <div class="hero-label">
+        <i class="fa-solid fa-star"></i>
+        منصة ثقافية وإعلامية
+      </div>
+
+      <h1>
+        حيث تلتقي <span>الكلمة</span><br>
+        بالفكر والإبداع
+      </h1>
+
+      <p id="heroDescription">
+        الفياض الأدبي مساحة حرة للأفكار والآراء والتحليلات،
+        نؤمن بأن الكلمة الواعية قادرة على صناعة الفرق.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#posts" class="btn btn-primary">
+          اكتشف المقالات
+          <i class="fa-solid fa-arrow-left"></i>
+        </a>
+
+        <a href="#about" class="btn btn-outline">
+          تعرف علينا
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div class="art-box">
+        <i class="fa-solid fa-book-open"></i>
+      </div>
+      <div class="art-decoration"></div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="posts">
+  <div class="container">
+
+    <div class="section-heading">
+      <div>
+        <h2>أحدث المقالات</h2>
+        <div class="heading-line"></div>
+        <p>اقرأ أحدث ما نُشر في الفياض الأدبي</p>
+      </div>
+    </div>
+
+    <div class="search-box">
+      <i class="fa-solid fa-magnifying-glass"></i>
+      <input
+        type="search"
+        id="searchInput"
+        placeholder="ابحث عن مقال أو موضوع..."
+      >
+    </div>
+
+    <div class="categories" id="categories">
+
+      <div class="category active" data-category="الكل">
+        <div class="category-icon">
+          <i class="fa-solid fa-layer-group"></i>
+        </div>
+        <h3>كل المقالات</h3>
+      </div>
+
+      <div class="category" data-category="شخصيات">
+        <div class="category-icon">
+          <i class="fa-solid fa-user-tie"></i>
+        </div>
+        <h3>شخصيات</h3>
+      </div>
+
+      <div class="category" data-category="كرة القدم">
+        <div class="category-icon">
+          <i class="fa-solid fa-futbol"></i>
+        </div>
+        <h3>كرة القدم</h3>
+      </div>
+
+      <div class="category" data-category="مقالات إعلامية">
+        <div class="category-icon">
+          <i class="fa-solid fa-newspaper"></i>
+        </div>
+        <h3>مقالات إعلامية</h3>
+      </div>
+
+      <div class="category" data-category="آراء وتحليلات">
+        <div class="category-icon">
+          <i class="fa-solid fa-chart-line"></i>
+        </div>
+        <h3>آراء وتحليلات</h3>
+      </div>
+
+    </div>
+
+    <div class="posts-grid" id="postsGrid">
+      <div class="loading">
+        <i class="fa-solid fa-spinner fa-spin"></i>
+        <p>جاري تحميل المقالات...</p>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container">
+
+    <div class="about-box">
+      <div>
+        <h2>عن الفياض الأدبي</h2>
+        <p id="authorBio">
+          منصة تهتم بالأدب والفكر والإعلام والرياضة،
+          وتسعى إلى تقديم محتوى هادف يجمع بين المعرفة
+          والتحليل والرؤية المختلفة.
+        </p>
+      </div>
+
+      <div class="about-icon">
+        <i class="fa-solid fa-feather"></i>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container footer-content">
+
+    <p>
+      © <span id="year"></span> الفياض الأدبي.
+      جميع الحقوق محفوظة.
+    </p>
+
+    <div class="footer-social">
+      <a href="#" aria-label="فيسبوك"><i class="fa-brands fa-facebook-f"></i></a>
+      <a href="#" aria-label="واتساب"><i class="fa-brands fa-whatsapp"></i></a>
+      <a href="#" aria-label="تلغرام"><i class="fa-brands fa-telegram"></i></a>
+    </div>
+
+  </div>
+</footer>
+
+<script type="module">
+import { initializeApp } from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getFirestore,
+  collection,
+  getDocs,
+  doc,
+  getDoc,
+  query,
+  where
+} from
+"https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* إعدادات Firebase الأصلية */
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCGwt8im3TKkkfbEQP5__sqH6tp-NB-IUM",
+  authDomain: "al-fayyad.firebaseapp.com",
+  projectId: "al-fayyad",
+  storageBucket: "al-fayyad.firebasestorage.app",
+  messagingSenderId: "108693654676",
+  appId: "1:108693654676:web:a343c20c7828ed937db881"
+};
+
+const app = initializeApp(firebaseConfig);
+const db = getFirestore(app);
+
+let allPosts = [];
+let activeCategory = "الكل";
+
+/* تحميل إعدادات الموقع */
+
+async function loadSettings() {
+  try {
+    const settingsRef = doc(db, "siteSettings", "main");
+    const settingsSnap = await getDoc(settingsRef);
+
+    if (settingsSnap.exists()) {
+      const settings = settingsSnap.data();
+
+      if (settings.siteName) {
+        document.getElementById("siteName").textContent =
+          settings.siteName;
+
+        document.title = settings.siteName;
+      }
+
+      if (settings.siteDescription) {
+        document.getElementById("heroDescription").textContent =
+          settings.siteDescription;
+
+        document.querySelector('meta[name="description"]')
+          .setAttribute("content", settings.siteDescription);
+      }
+
+      if (settings.authorBio) {
+        document.getElementById("authorBio").textContent =
+          settings.authorBio;
+      }
+    }
+
+  } catch (error) {
+    console.error("خطأ في تحميل الإعدادات:", error);
+  }
+}
+
+/* تحميل المقالات المنشورة */
+
+async function loadPosts() {
+  const grid = document.getElementById("postsGrid");
+
+  try {
+    const postsQuery = query(
+      collection(db, "posts"),
+      where("status", "==", "published")
+    );
+
+    const snapshot = await getDocs(postsQuery);
+
+    allPosts = snapshot.docs.map(item => ({
+      id: item.id,
+      ...item.data()
+    }));
+
+    allPosts.sort((a, b) => getDate(b) - getDate(a));
+
+    renderPosts();
+
+  } catch (error) {
+    console.error("خطأ في تحميل المقالات:", error);
+
+    grid.innerHTML = `
+      <div class="empty-state">
+        <i class="fa-solid fa-triangle-exclamation"></i>
+        <p>تعذر تحميل المقالات. تحقق من الاتصال وإعدادات Firebase.</p>
+      </div>
+    `;
+  }
+}
+
+/* قراءة تاريخ المقال */
+
+function getDate(post) {
+  const value =
+    post.createdAt ||
+    post.date ||
+    post.timestamp;
+
+  if (!value) return 0;
+
+  if (typeof value.toDate === "function") {
+    return value.toDate().getTime();
+  }
+
+  const date = new Date(value);
+
+  return isNaN(date.getTime()) ? 0 : date.getTime();
+}
+
+function formatDate(post) {
+  const time = getDate(post);
+
+  if (!time) return "تاريخ غير محدد";
+
+  return new Date(time).toLocaleDateString("ar");
+}
+
+/* حماية النصوص المعروضة */
+
+function escapeHTML(value) {
+  return String(value).replace(/[&<>"']/g, char => ({
+    "&": "&amp;",
+    "<": "&lt;",
+    ">": "&gt;",
+    '"': "&quot;",
+    "'": "&#039;"
+  })[char]);
+}
+
+/* عرض المقالات */
+
+function renderPosts() {
+  const grid = document.getElementById("postsGrid");
+
+  const search = document.getElementById("searchInput")
+    .value.trim().toLowerCase();
+
+  const filtered = allPosts.filter(post => {
+    const title = String(post.title || "").toLowerCase();
+    const content = String(post.content || "").toLowerCase();
+    const category = String(post.category || "");
+
+    const matchesSearch =
+      title.includes(search) ||
+      content.includes(search);
+
+    const matchesCategory =
+      activeCategory === "الكل" ||
+      category === activeCategory;
+
+    return matchesSearch && matchesCategory;
+  });
+
+  if (!filtered.length) {
+    grid.innerHTML = `
+      <div class="empty-state">
+        <i class="fa-solid fa-book-open"></i>
+        <p>لا توجد مقالات مطابقة حالياً.</p>
+      </div>
+    `;
+    return;
+  }
+
+  grid.innerHTML = filtered.map(post => {
+    const title = escapeHTML(post.title || "بدون عنوان");
+    const category = escapeHTML(post.category || "عام");
+    const content = escapeHTML(post.content || "");
+
+    const image =
+      post.imageUrl ||
+      post.image ||
+      post.photo ||
+      "";
+
+    const shortContent = content.length > 125
+      ? content.substring(0, 125) + "..."
+      : content;
+
+    const imageHTML = image
+      ? `<img src="${escapeHTML(image)}" alt="${title}" loading="lazy">`
+      : `<i class="fa-solid fa-feather-pointed"></i>`;
+
+    return `
+      <article class="post-card">
+
+        <div class="post-image">
+          ${imageHTML}
+        </div>
+
+        <div class="post-body">
+
+          <span class="post-category">${category}</span>
+
+          <h3>${title}</h3>
+
+          <p>${shortContent}</p>
+
+          <div class="post-footer">
+
+            <span>
+              <i class="fa-regular fa-calendar"></i>
+              ${formatDate(post)}
+            </span>
+
+            <a class="read-more"
+               href="post.html?id=${encodeURIComponent(post.id)}">
+              اقرأ المزيد
+              <i class="fa-solid fa-arrow-left"></i>
+            </a>
+
+          </div>
+
+        </div>
+      </article>
+    `;
+  }).join("");
+}
+
+/* البحث */
+
+document.getElementById("searchInput")
+  .addEventListener("input", renderPosts);
+
+/* تصفية الأقسام */
+
+document.querySelectorAll(".category").forEach(category => {
+
+  category.addEventListener("click", () => {
+
+    document.querySelectorAll(".category").forEach(item => {
+      item.classList.remove("active");
+    });
+
+    category.classList.add("active");
+
+    activeCategory = category.dataset.category;
+
+    renderPosts();
+  });
+
+});
+
+/* القائمة في الهاتف */
+
+document.getElementById("menuBtn")
+  .addEventListener("click", () => {
+
+    document.getElementById("navLinks")
+      .classList.toggle("show");
+
+  });
+
+document.querySelectorAll(".nav-links a").forEach(link => {
+
+  link.addEventListener("click", () => {
+
+    document.getElementById("navLinks")
+      .classList.remove("show");
+
+  });
+
+});
+
+/* تشغيل الموقع */
+
+document.getElementById("year").textContent =
+  new Date().getFullYear();
+
+loadSettings();
+loadPosts();
+
+</script>
+
+<script>
+/* الوضع النهاري والليلي */
+
+const themeBtn = document.getElementById("themeBtn");
+
+const savedTheme = localStorage.getItem("fayyad-theme");
+
+if (savedTheme === "dark") {
+  document.body.classList.add("dark-mode");
+}
+
+function updateThemeIcon() {
+
+  const icon = themeBtn.querySelector("i");
+
+  if (document.body.classList.contains("dark-mode")) {
+    icon.className = "fa-solid fa-sun";
+  } else {
+    icon.className = "fa-solid fa-moon";
+  }
+
+}
+
+updateThemeIcon();
+
+themeBtn.addEventListener("click", () => {
+
+  document.body.classList.toggle("dark-mode");
+
+  const isDark =
+    document.body.classList.contains("dark-mode");
+
+  localStorage.setItem(
+    "fayyad-theme",
+    isDark ? "dark" : "light"
+  );
+
+  updateThemeIcon();
+
+});
+
+</script>
+
+</body>
+</html>
