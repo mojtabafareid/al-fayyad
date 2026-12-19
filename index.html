@@ -10,7 +10,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 
-<!-- Font Awesome للأيقونات -->
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
 
 <style>
@@ -548,8 +547,45 @@ body.dark-mode {
   overflow: hidden;
 }
 
-.read-more {
+/* POST INTERACTION COUNTERS */
+
+.post-stats {
+  display: flex;
+  align-items: center;
+  gap: 17px;
+  padding: 10px 0;
   margin-top: auto;
+  border-top: 1px solid var(--border);
+  color: var(--muted);
+  font-size: 11px;
+}
+
+.post-stat {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
+}
+
+.post-stat.likes i {
+  color: #d87582;
+}
+
+.post-stat.views i {
+  color: var(--teal);
+}
+
+.post-stat-number {
+  color: var(--petrol);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.dark-mode .post-stat-number {
+  color: #e7f1ef;
+}
+
+.read-more {
   padding-top: 13px;
   border-top: 1px solid var(--border);
   display: flex;
@@ -752,9 +788,7 @@ body.dark-mode {
   font-size: 10px;
 }
 
-/* =====================================
-   FLOATING GLASS BOTTOM NAVIGATION
-===================================== */
+/* FLOATING GLASS BOTTOM NAVIGATION */
 
 .mobile-bottom-nav {
   display: none;
@@ -766,33 +800,22 @@ body.dark-mode {
     display: flex;
     position: fixed;
     z-index: 2000;
-
     bottom: calc(12px + env(safe-area-inset-bottom));
     left: 15px;
     right: 15px;
-
     min-height: 73px;
     padding: 8px 7px;
-
     justify-content: space-around;
     align-items: center;
     gap: 3px;
-
-    /* الزجاج الشفاف */
     background: rgba(16, 59, 67, .76);
-
     backdrop-filter: blur(24px) saturate(160%);
     -webkit-backdrop-filter: blur(24px) saturate(160%);
-
-    /* الحواف المنحنية */
     border-radius: 28px;
-
     border: 1px solid rgba(255,255,255,.20);
-
     box-shadow:
       0 12px 35px rgba(16,59,67,.23),
       inset 0 1px 1px rgba(255,255,255,.17);
-
     animation: navAppear .5s ease;
   }
 
@@ -811,22 +834,16 @@ body.dark-mode {
     flex: 1;
     min-width: 0;
     height: 57px;
-
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-
     gap: 3px;
-
     color: rgba(255,255,255,.72);
     text-decoration: none;
-
     font-size: 10px;
     font-weight: 600;
-
     border-radius: 20px;
-
     transition:
       background .25s ease,
       color .25s ease,
@@ -853,16 +870,13 @@ body.dark-mode {
     transform: scale(.91);
   }
 
-  /* مساحة حتى لا يغطي الشريط المحتوى */
   body {
     padding-bottom: 115px;
   }
 
-  /* الشريط الزجاجي في الوضع الليلي */
   .dark-mode .mobile-bottom-nav {
     background: rgba(12, 37, 42, .83);
     border-color: rgba(255,255,255,.13);
-
     box-shadow:
       0 12px 35px rgba(0,0,0,.32),
       inset 0 1px 1px rgba(255,255,255,.10);
@@ -1287,7 +1301,6 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/fireba
 import {
   getFirestore,
   collection,
-  getDocs,
   query,
   where,
   doc,
@@ -1350,20 +1363,18 @@ function loadSettings() {
 
 }
 
-/* LOAD POSTS */
+/* LOAD POSTS - LIVE UPDATES */
 
-async function loadPosts() {
+function loadPosts() {
 
   const grid = document.getElementById("postsGrid");
 
-  try {
+  const postsQuery = query(
+    collection(db, "posts"),
+    where("status", "==", "published")
+  );
 
-    const postsQuery = query(
-      collection(db, "posts"),
-      where("status", "==", "published")
-    );
-
-    const snapshot = await getDocs(postsQuery);
+  onSnapshot(postsQuery, (snapshot) => {
 
     allPosts = snapshot.docs.map((document) => ({
       id: document.id,
@@ -1376,7 +1387,7 @@ async function loadPosts() {
 
     renderPosts();
 
-  } catch (error) {
+  }, (error) => {
 
     console.error("Posts error:", error);
 
@@ -1387,7 +1398,7 @@ async function loadPosts() {
       </div>
     `;
 
-  }
+  });
 
 }
 
@@ -1427,6 +1438,17 @@ function postDate(post) {
     month: "long",
     day: "numeric"
   });
+
+}
+
+/* FORMAT COUNTERS */
+
+function formatCount(value) {
+
+  const number = Number(value || 0);
+
+  return (Number.isFinite(number) && number >= 0 ? number : 0)
+    .toLocaleString("en");
 
 }
 
@@ -1514,6 +1536,10 @@ window.renderPosts = function() {
 
     const safeImage = image ? escapeHTML(image) : "";
 
+    // قراءة العدادات من وثيقة المقال في Firestore
+    const likes = formatCount(post.likes);
+    const views = formatCount(post.views);
+
     return `
 
       <article class="post-card">
@@ -1550,6 +1576,22 @@ window.renderPosts = function() {
           <p class="post-excerpt">
             ${excerpt}
           </p>
+
+          <div class="post-stats">
+
+            <span class="post-stat likes">
+              <i class="fa-solid fa-heart"></i>
+              <span class="post-stat-number">${likes}</span>
+              <span>إعجاب</span>
+            </span>
+
+            <span class="post-stat views">
+              <i class="fa-solid fa-eye"></i>
+              <span class="post-stat-number">${views}</span>
+              <span>مشاهدة</span>
+            </span>
+
+          </div>
 
           <a
             href="post.html?id=${encodeURIComponent(post.id)}"
