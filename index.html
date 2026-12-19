@@ -3,690 +3,1303 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090909">
+<meta name="theme-color" content="#faf9f6">
+
 <title>الفياض التساب | منصة إعلامية</title>
 <meta name="description" content="الفياض التساب - منصة إعلامية شخصية لمحمد فياض">
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 
 <style>
-:root{
- --black:#090909;
- --black2:#101010;
- --panel:#151515;
- --gold:#c9a34a;
- --gold2:#e9cc82;
- --white:#f4f0e8;
- --muted:#a29d92;
- --line:rgba(201,163,74,.24);
- --serif:'Amiri',serif;
- --sans:'Cairo',sans-serif;
- --width:1280px;
-}
-*{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{
- background:var(--black);
- color:var(--white);
- font-family:var(--sans);
- overflow-x:hidden;
-}
-a{text-decoration:none;color:inherit}
-button,input{font:inherit}
-button{cursor:pointer}
-img{max-width:100%;display:block}
-.container{width:min(92%,var(--width));margin:auto}
-.gold{color:var(--gold)}
-.muted{color:var(--muted)}
 
-/* TOP STRIP */
+:root{
+--bg:#faf9f6;
+--white:#ffffff;
+--cream:#f0ede5;
+--gold:#b89550;
+--gold-light:#d7bd83;
+--navy:#26364a;
+--text:#292929;
+--muted:#77756f;
+--line:#e9e5dc;
+--serif:'Amiri',serif;
+--sans:'Cairo',sans-serif;
+--width:1280px;
+}
+
+*{
+box-sizing:border-box;
+margin:0;
+padding:0;
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+background:var(--bg);
+color:var(--text);
+font-family:var(--sans);
+overflow-x:hidden;
+}
+
+a{
+text-decoration:none;
+color:inherit;
+}
+
+button,input{
+font:inherit;
+}
+
+button{
+cursor:pointer;
+}
+
+img{
+max-width:100%;
+display:block;
+}
+
+.container{
+width:min(92%,var(--width));
+margin:auto;
+}
+
+/* TOP BAR */
+
 .top-strip{
- background:#050505;
- border-bottom:1px solid #24211b;
- font-size:11px;color:#aaa;
+background:var(--navy);
+color:#e9e5dc;
+font-size:11px;
 }
+
 .top-strip .container{
- display:flex;justify-content:space-between;
- padding:8px 0;gap:10px;
+display:flex;
+justify-content:space-between;
+padding:9px 0;
+gap:10px;
 }
-.top-label{color:var(--gold);font-weight:800}
+
+.top-label{
+color:var(--gold-light);
+font-weight:800;
+}
 
 /* HEADER */
+
 .header{
- background:rgba(9,9,9,.96);
- position:sticky;top:0;z-index:1000;
- border-bottom:1px solid var(--line);
- backdrop-filter:blur(15px);
+position:sticky;
+top:0;
+z-index:1000;
+background:rgba(255,255,255,.95);
+backdrop-filter:blur(18px);
+border-bottom:1px solid var(--line);
 }
+
 .header-inner{
- min-height:88px;display:flex;
- justify-content:space-between;align-items:center;gap:25px;
+min-height:85px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:25px;
 }
-.brand{display:flex;align-items:center;gap:13px}
+
+.brand{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
 .brand-symbol{
- width:52px;height:52px;
- border:1px solid var(--gold);
- display:grid;place-items:center;
- color:var(--gold);
- font-family:var(--serif);
- font-size:37px;
- position:relative;
+width:49px;
+height:49px;
+display:grid;
+place-items:center;
+border:1px solid var(--gold);
+color:var(--gold);
+font-family:var(--serif);
+font-size:35px;
+position:relative;
 }
+
 .brand-symbol:after{
- content:"";position:absolute;inset:5px;
- border:1px solid rgba(201,163,74,.35);
+content:"";
+position:absolute;
+inset:5px;
+border:1px solid #e9dfc9;
 }
+
 .brand-name{
- font-size:24px;font-weight:900;
- color:var(--gold2);line-height:1.3;
+font-size:23px;
+font-weight:900;
+color:var(--navy);
+line-height:1.3;
 }
-.brand-sub{font-size:10px;color:#aaa;letter-spacing:.5px}
-.nav{display:flex;align-items:center;gap:25px}
+
+.brand-sub{
+font-size:9px;
+color:var(--muted);
+}
+
+.nav{
+display:flex;
+align-items:center;
+gap:25px;
+}
+
 .nav a{
- font-size:13px;font-weight:700;color:#d1cdc5;
- transition:.25s;position:relative;padding:8px 0;
+font-size:12px;
+font-weight:800;
+color:#555;
+padding:10px 0;
+position:relative;
+transition:.3s;
 }
-.nav a:hover,.nav a.active{color:var(--gold2)}
+
+.nav a:hover,
+.nav a.active{
+color:var(--gold);
+}
+
 .nav a.active:after{
- content:"";height:2px;background:var(--gold);
- position:absolute;bottom:0;right:0;left:0;
+content:"";
+position:absolute;
+bottom:0;
+right:0;
+left:0;
+height:2px;
+background:var(--gold);
 }
-.header-tools{display:flex;align-items:center;gap:12px}
+
+.header-tools{
+display:flex;
+align-items:center;
+gap:12px;
+}
+
 .search-toggle{
- border:1px solid #51452b;background:transparent;
- color:var(--gold);padding:9px 15px;font-size:12px;
+background:var(--navy);
+color:white;
+border:0;
+padding:10px 17px;
+font-size:11px;
+border-radius:4px;
+transition:.3s;
 }
+
+.search-toggle:hover{
+background:var(--gold);
+}
+
 .menu-toggle{
- display:none;background:none;border:0;
- color:var(--gold);font-size:27px;
+display:none;
+border:0;
+background:none;
+color:var(--navy);
+font-size:27px;
 }
 
 /* INTRO */
+
 .intro{
- padding:68px 0 28px;
- display:grid;grid-template-columns:1fr auto;
- align-items:end;gap:20px;
-}
-.kicker{
- display:flex;align-items:center;gap:10px;
- color:var(--gold);font-size:11px;
- font-weight:800;letter-spacing:1px;
-}
-.kicker:before{content:"";width:32px;height:1px;background:var(--gold)}
-.intro h1{
- font-family:var(--serif);
- font-size:clamp(38px,5.4vw,68px);
- line-height:1.2;font-weight:700;margin-top:12px;
-}
-.intro h1 span{color:var(--gold2)}
-.intro-note{
- color:#aaa;font-size:12px;
- max-width:240px;line-height:2;
- border-right:1px solid var(--gold);
- padding-right:15px;
+padding:65px 0 35px;
+display:flex;
+justify-content:space-between;
+align-items:end;
+gap:20px;
 }
 
-/* FEATURE */
+.kicker{
+display:flex;
+align-items:center;
+gap:10px;
+color:var(--gold);
+font-size:11px;
+font-weight:900;
+letter-spacing:1px;
+}
+
+.kicker:before{
+content:"";
+width:35px;
+height:2px;
+background:var(--gold);
+}
+
+.intro h1{
+font-family:var(--serif);
+font-size:clamp(42px,5vw,72px);
+line-height:1.25;
+margin-top:13px;
+color:var(--navy);
+}
+
+.intro h1 span{
+color:var(--gold);
+}
+
+.intro-note{
+max-width:290px;
+font-size:12px;
+line-height:2.2;
+color:var(--muted);
+border-right:3px solid var(--gold);
+padding-right:17px;
+}
+
+/* HERO */
+
 .feature{
- display:grid;grid-template-columns:1.1fr .9fr;
- min-height:510px;
- border:1px solid #393125;
- background:#111;
- position:relative;overflow:hidden;
+display:grid;
+grid-template-columns:1.15fr .85fr;
+min-height:490px;
+background:var(--white);
+border:1px solid var(--line);
+overflow:hidden;
+border-radius:8px;
+box-shadow:0 12px 40px rgba(40,40,40,.045);
 }
+
 .feature-image{
- position:relative;min-height:480px;
- background:
- linear-gradient(0deg,rgba(0,0,0,.35),transparent 65%),
- url('https://images.unsplash.com/photo-1508098682722-e99c643e7f0b?auto=format&fit=crop&w=1500&q=90')
- center/cover;
+min-height:490px;
+background:
+linear-gradient(0deg,rgba(0,0,0,.12),transparent 55%),
+url('https://images.unsplash.com/photo-1508098682722-e99c643e7f0b?auto=format&fit=crop&w=1500&q=90')
+center/cover;
+position:relative;
 }
+
 .feature-image:after{
- content:"";position:absolute;inset:0;
- background:linear-gradient(90deg,transparent,rgba(9,9,9,.2));
+content:"";
+position:absolute;
+inset:0;
+background:linear-gradient(90deg,transparent,rgba(255,255,255,.08));
 }
+
 .feature-content{
- padding:55px 45px;
- display:flex;flex-direction:column;
- justify-content:center;align-items:flex-start;
- position:relative;
+padding:55px 45px;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:flex-start;
+position:relative;
 }
+
 .feature-content:before{
- content:"";position:absolute;
- top:30px;right:30px;width:60px;height:60px;
- border-top:1px solid var(--gold);
- border-right:1px solid var(--gold);
+content:"";
+position:absolute;
+top:25px;
+right:25px;
+width:65px;
+height:65px;
+border-top:2px solid var(--gold);
+border-right:2px solid var(--gold);
 }
+
 .feature-tag{
- color:var(--gold2);font-size:11px;
- font-weight:900;letter-spacing:1px;
- border:1px solid var(--line);
- padding:7px 13px;margin-bottom:23px;
+color:var(--gold);
+background:#f8f5ee;
+padding:8px 15px;
+font-size:10px;
+font-weight:900;
+margin-bottom:23px;
+border-radius:3px;
 }
+
 .feature h2{
- font-family:var(--serif);
- font-size:clamp(35px,4vw,55px);
- line-height:1.45;font-weight:700;
- margin-bottom:20px;
+font-family:var(--serif);
+font-size:clamp(37px,4vw,57px);
+line-height:1.5;
+color:var(--navy);
+margin-bottom:18px;
 }
-.feature h2 span{color:var(--gold2)}
+
+.feature h2 span{
+color:var(--gold);
+}
+
 .feature p{
- color:#aaa;font-size:14px;line-height:2.2;
- max-width:470px;margin-bottom:28px;
+font-size:13px;
+line-height:2.3;
+color:var(--muted);
+max-width:450px;
+margin-bottom:27px;
 }
+
 .gold-button{
- display:inline-flex;align-items:center;gap:18px;
- background:var(--gold);color:#090909;
- padding:13px 21px;font-weight:900;font-size:12px;
- transition:.25s;border:1px solid var(--gold);
+display:inline-flex;
+align-items:center;
+gap:17px;
+background:var(--gold);
+color:white;
+padding:13px 22px;
+font-size:12px;
+font-weight:900;
+border-radius:4px;
+transition:.3s;
 }
+
 .gold-button:hover{
- background:transparent;color:var(--gold2);
+background:var(--navy);
+transform:translateY(-2px);
 }
-.gold-button span{font-size:18px}
 
 /* TICKER */
+
 .ticker{
- margin:30px 0 65px;
- border-top:1px solid var(--line);
- border-bottom:1px solid var(--line);
- display:flex;align-items:center;gap:20px;
- padding:13px 0;overflow:hidden;
-}
-.ticker-label{
- flex-shrink:0;color:var(--gold);
- font-size:11px;font-weight:900;
-}
-.ticker-text{
- color:#bbb;font-size:12px;
- white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+margin:30px 0 65px;
+background:var(--white);
+border:1px solid var(--line);
+display:flex;
+align-items:center;
+gap:20px;
+padding:14px 18px;
+border-radius:4px;
 }
 
-/* SECTION TITLES */
-.section{margin:65px auto}
+.ticker-label{
+flex-shrink:0;
+color:var(--gold);
+font-size:11px;
+font-weight:900;
+}
+
+.ticker-text{
+color:#666;
+font-size:11px;
+}
+
+/* SECTIONS */
+
+.section{
+margin:70px auto;
+}
+
 .section-head{
- display:flex;align-items:end;
- justify-content:space-between;
- border-bottom:1px solid #37332b;
- padding-bottom:16px;margin-bottom:28px;
+display:flex;
+align-items:end;
+justify-content:space-between;
+border-bottom:1px solid var(--line);
+padding-bottom:17px;
+margin-bottom:28px;
 }
+
 .section-overline{
- color:var(--gold);font-size:10px;
- font-weight:900;letter-spacing:1px;
+color:var(--gold);
+font-size:10px;
+font-weight:900;
+letter-spacing:1px;
 }
+
 .section-head h2{
- font-family:var(--serif);
- font-size:35px;font-weight:700;line-height:1.3;
+font-family:var(--serif);
+font-size:36px;
+color:var(--navy);
+line-height:1.4;
 }
-.section-head h2 span{color:var(--gold2)}
+
+.section-head h2 span{
+color:var(--gold);
+}
+
 .section-link{
- font-size:11px;color:var(--gold2);
- border-bottom:1px solid var(--gold);
- padding-bottom:5px;
+font-size:11px;
+color:var(--gold);
+border-bottom:1px solid var(--gold);
+padding-bottom:5px;
 }
 
 /* CATEGORY */
+
 .category-grid{
- display:grid;grid-template-columns:repeat(4,1fr);
- border:1px solid #37332b;
+display:grid;
+grid-template-columns:repeat(4,1fr);
+gap:17px;
 }
+
 .category{
- padding:25px 20px;
- min-height:145px;
- border-left:1px solid #37332b;
- position:relative;
- transition:.25s;background:#101010;
+padding:25px 20px;
+min-height:155px;
+background:var(--white);
+border:1px solid var(--line);
+border-radius:6px;
+transition:.3s;
 }
-.category:last-child{border-left:0}
+
 .category:hover{
- background:#1a1710;
+transform:translateY(-5px);
+border-color:var(--gold);
+box-shadow:0 12px 30px rgba(0,0,0,.05);
 }
+
 .category-number{
- font-size:10px;color:var(--gold);
- letter-spacing:1px;
+font-size:10px;
+color:var(--gold);
+font-weight:800;
 }
+
 .category-icon{
- display:block;font-size:27px;
- color:var(--gold2);margin:10px 0 3px;
+display:block;
+font-size:27px;
+color:var(--gold);
+margin:12px 0 5px;
 }
-.category h3{font-size:15px;font-weight:800}
-.category p{font-size:10px;color:#888;margin-top:3px}
+
+.category h3{
+font-size:15px;
+font-weight:900;
+color:var(--navy);
+}
+
+.category p{
+font-size:10px;
+color:var(--muted);
+margin-top:4px;
+}
 
 /* SEARCH */
+
 .search-area{
- display:flex;justify-content:space-between;
- align-items:center;gap:15px;margin-bottom:25px;
-}
-.search-input{
- width:min(360px,100%);
- background:#111;border:1px solid #39352d;
- padding:12px 15px;color:white;outline:none;
- font-size:12px;
-}
-.search-input:focus{border-color:var(--gold)}
-.filters{display:flex;gap:8px;flex-wrap:wrap}
-.filter-btn{
- border:1px solid #39352d;background:transparent;
- color:#aaa;padding:8px 12px;font-size:10px;
-}
-.filter-btn.active,.filter-btn:hover{
- border-color:var(--gold);color:var(--gold2);
+display:flex;
+justify-content:space-between;
+align-items:center;
+gap:15px;
+margin-bottom:25px;
 }
 
-/* EDITORIAL GRID */
+.search-input{
+width:min(380px,100%);
+background:white;
+border:1px solid var(--line);
+padding:13px 16px;
+border-radius:4px;
+color:var(--text);
+outline:none;
+font-size:12px;
+}
+
+.search-input:focus{
+border-color:var(--gold);
+}
+
+.filters{
+display:flex;
+gap:8px;
+flex-wrap:wrap;
+}
+
+.filter-btn{
+border:1px solid var(--line);
+background:white;
+color:#777;
+padding:9px 13px;
+font-size:10px;
+border-radius:4px;
+transition:.2s;
+}
+
+.filter-btn.active,
+.filter-btn:hover{
+background:var(--navy);
+color:white;
+border-color:var(--navy);
+}
+
+/* POSTS */
+
 .posts-grid{
- display:grid;grid-template-columns:repeat(3,1fr);
- gap:22px;
+display:grid;
+grid-template-columns:repeat(3,1fr);
+gap:23px;
 }
+
 .post-card{
- background:#111;border:1px solid #28251f;
- transition:.3s;min-width:0;
+background:white;
+border:1px solid var(--line);
+border-radius:7px;
+overflow:hidden;
+transition:.3s;
+min-width:0;
 }
+
 .post-card:hover{
- border-color:#92733a;transform:translateY(-5px);
+transform:translateY(-6px);
+box-shadow:0 15px 35px rgba(0,0,0,.07);
+border-color:#d9c69f;
 }
+
 .post-photo{
- height:225px;position:relative;
- overflow:hidden;background:#1c1a16;
+height:235px;
+position:relative;
+overflow:hidden;
+background:var(--cream);
 }
+
 .post-photo img{
- width:100%;height:100%;object-fit:cover;
- transition:transform .5s;
+width:100%;
+height:100%;
+object-fit:cover;
+transition:transform .6s;
 }
-.post-card:hover .post-photo img{transform:scale(1.045)}
+
+.post-card:hover .post-photo img{
+transform:scale(1.06);
+}
+
 .post-photo:after{
- content:"";position:absolute;inset:45% 0 0;
- background:linear-gradient(transparent,rgba(0,0,0,.5));
+content:"";
+position:absolute;
+inset:55% 0 0;
+background:linear-gradient(transparent,rgba(0,0,0,.12));
+pointer-events:none;
 }
-.post-body{padding:21px}
+
+.post-body{
+padding:21px;
+}
+
 .post-category{
- color:var(--gold);font-size:10px;
- font-weight:900;margin-bottom:10px;
+color:var(--gold);
+font-size:10px;
+font-weight:900;
+margin-bottom:9px;
 }
+
 .post-title{
- font-family:var(--serif);
- font-size:24px;line-height:1.55;
- margin-bottom:10px;
+font-family:var(--serif);
+font-size:25px;
+line-height:1.5;
+color:var(--navy);
+margin-bottom:9px;
 }
+
 .post-excerpt{
- color:#999;font-size:11px;line-height:2;
+color:var(--muted);
+font-size:11px;
+line-height:2.1;
 }
+
 .post-bottom{
- border-top:1px solid #29251f;
- display:flex;justify-content:space-between;
- align-items:center;margin-top:17px;padding-top:13px;
- color:#888;font-size:10px;
+border-top:1px solid var(--line);
+display:flex;
+justify-content:space-between;
+align-items:center;
+margin-top:17px;
+padding-top:13px;
+color:#999;
+font-size:10px;
 }
-.post-read{color:var(--gold2);font-weight:800}
+
+.post-read{
+color:var(--gold);
+font-weight:900;
+}
+
 .no-posts{
- grid-column:1/-1;padding:45px;text-align:center;
- border:1px solid #39352d;color:#aaa;
- background:#111;font-size:13px;
+grid-column:1/-1;
+padding:45px;
+text-align:center;
+border:1px solid var(--line);
+color:var(--muted);
+background:white;
+font-size:13px;
+border-radius:5px;
 }
 
 /* QUOTE */
+
 .quote-band{
- margin:75px 0;
- padding:45px 30px;
- border-top:1px solid var(--line);
- border-bottom:1px solid var(--line);
- text-align:center;
- background:linear-gradient(110deg,#0c0b08,#15120c,#0c0b08);
+margin:80px 0;
+padding:55px 25px;
+text-align:center;
+background:var(--navy);
+color:white;
+border-radius:7px;
+position:relative;
+overflow:hidden;
 }
+
+.quote-band:before{
+content:"";
+position:absolute;
+width:180px;
+height:180px;
+border:1px solid rgba(215,189,131,.2);
+border-radius:50%;
+top:-100px;
+right:-50px;
+}
+
 .quote-mark{
- color:var(--gold);font-family:var(--serif);
- font-size:55px;line-height:1;
+color:var(--gold-light);
+font-family:var(--serif);
+font-size:60px;
+line-height:1;
 }
+
 .quote-band p{
- font-family:var(--serif);
- font-size:clamp(23px,3vw,36px);
- line-height:1.7;max-width:850px;margin:0 auto;
+font-family:var(--serif);
+font-size:clamp(24px,3vw,37px);
+line-height:1.8;
+max-width:850px;
+margin:auto;
 }
+
 .quote-band small{
- display:block;color:var(--gold);
- margin-top:15px;font-size:10px;
+display:block;
+color:var(--gold-light);
+margin-top:17px;
+font-size:10px;
 }
 
 /* AUTHOR */
+
 .author{
- display:grid;grid-template-columns:180px 1fr;
- border:1px solid #39352d;background:#111;
+display:grid;
+grid-template-columns:180px 1fr;
+background:white;
+border:1px solid var(--line);
+border-radius:7px;
+overflow:hidden;
 }
+
 .author-emblem{
- display:grid;place-items:center;
- background:linear-gradient(145deg,#292113,#0b0b0b);
- border-left:1px solid #39352d;
- font-family:var(--serif);
- font-size:85px;color:var(--gold);
+display:grid;
+place-items:center;
+background:var(--cream);
+border-left:1px solid var(--line);
+font-family:var(--serif);
+font-size:85px;
+color:var(--gold);
 }
-.author-info{padding:30px}
-.author-info .section-overline{margin-bottom:10px}
+
+.author-info{
+padding:32px;
+}
+
+.author-info .section-overline{
+margin-bottom:10px;
+}
+
 .author-info h2{
- font-family:var(--serif);font-size:32px;
- margin-bottom:10px;
+font-family:var(--serif);
+font-size:34px;
+color:var(--navy);
+margin-bottom:10px;
 }
+
 .author-info p{
- color:#aaa;font-size:12px;line-height:2.2;
- max-width:700px;
+color:var(--muted);
+font-size:12px;
+line-height:2.3;
+max-width:750px;
 }
 
 /* FOOTER */
+
 .footer{
- background:#050505;
- border-top:1px solid var(--gold);
- margin-top:90px;padding:55px 0 20px;
+background:#202f40;
+color:white;
+margin-top:95px;
+padding:60px 0 20px;
 }
+
 .footer-grid{
- display:grid;grid-template-columns:2fr 1fr 1fr;
- gap:45px;
+display:grid;
+grid-template-columns:2fr 1fr 1fr;
+gap:45px;
 }
-.footer-brand{font-size:25px;color:var(--gold2);font-weight:900}
-.footer p{font-size:11px;color:#888;line-height:2.2;margin-top:10px}
-.footer h3{font-size:13px;color:var(--gold);margin-bottom:15px}
-.footer-links{display:grid;gap:9px}
-.footer-links a{font-size:11px;color:#aaa}
-.footer-links a:hover{color:var(--gold)}
+
+.footer-brand{
+font-size:25px;
+color:var(--gold-light);
+font-weight:900;
+}
+
+.footer p{
+font-size:11px;
+color:#c1c5c9;
+line-height:2.3;
+margin-top:10px;
+}
+
+.footer h3{
+font-size:13px;
+color:var(--gold-light);
+margin-bottom:15px;
+}
+
+.footer-links{
+display:grid;
+gap:11px;
+}
+
+.footer-links a{
+font-size:11px;
+color:#d4d8dc;
+transition:.2s;
+}
+
+.footer-links a:hover{
+color:var(--gold-light);
+}
+
 .copyright{
- border-top:1px solid #24211b;
- margin-top:35px;padding-top:17px;
- text-align:center;color:#666;font-size:10px;
+border-top:1px solid rgba(255,255,255,.12);
+margin-top:38px;
+padding-top:18px;
+text-align:center;
+color:#aeb4bb;
+font-size:10px;
 }
 
 /* MOBILE */
-.mobile-bar{display:none}
+
+.mobile-bar{
+display:none;
+}
 
 @media(max-width:900px){
- .nav{gap:13px}
- .nav a{font-size:11px}
- .feature{grid-template-columns:1fr 1fr}
- .feature-content{padding:35px 25px}
- .posts-grid{grid-template-columns:repeat(2,1fr)}
+
+.nav{
+gap:13px;
 }
+
+.nav a{
+font-size:10px;
+}
+
+.feature{
+grid-template-columns:1fr 1fr;
+}
+
+.feature-content{
+padding:30px 23px;
+}
+
+.posts-grid{
+grid-template-columns:repeat(2,1fr);
+}
+
+}
+
 @media(max-width:680px){
- .top-strip .container{font-size:9px}
- .header-inner{min-height:72px}
- .brand-symbol{width:43px;height:43px;font-size:30px}
- .brand-name{font-size:19px}
- .brand-sub{font-size:8px}
- .menu-toggle{display:block}
- .search-toggle{display:none}
- .nav{
-  display:none;position:absolute;top:72px;right:0;left:0;
-  background:#090909;border-bottom:1px solid var(--gold);
-  padding:20px 5%;flex-direction:column;align-items:stretch;
- }
- .nav.open{display:flex}
- .nav a{font-size:13px;padding:9px 0;border-bottom:1px solid #24211b}
- .nav a.active:after{display:none}
- .intro{padding:42px 0 22px;grid-template-columns:1fr}
- .intro h1{font-size:43px}
- .intro-note{max-width:none;font-size:10px}
- .feature{grid-template-columns:1fr}
- .feature-image{min-height:230px;grid-row:1}
- .feature-content{padding:28px 22px}
- .feature-content:before{top:15px;right:15px}
- .feature h2{font-size:38px}
- .feature p{font-size:12px}
- .ticker{margin:22px 0 45px}
- .section{margin:48px auto}
- .section-head h2{font-size:28px}
- .section-link{font-size:9px}
- .category-grid{grid-template-columns:repeat(2,1fr)}
- .category{min-height:125px;padding:17px 14px}
- .category:nth-child(2){border-left:0}
- .category:nth-child(-n+2){border-bottom:1px solid #37332b}
- .category h3{font-size:13px}
- .search-area{align-items:stretch;flex-direction:column}
- .search-input{width:100%}
- .filters{overflow-x:auto;flex-wrap:nowrap;padding-bottom:5px}
- .filter-btn{white-space:nowrap}
- .posts-grid{grid-template-columns:1fr;gap:17px}
- .post-photo{height:225px}
- .post-body{padding:18px}
- .post-title{font-size:24px}
- .quote-band{margin:48px 0;padding:35px 17px}
- .author{grid-template-columns:90px 1fr}
- .author-emblem{font-size:50px}
- .author-info{padding:20px 15px}
- .author-info h2{font-size:24px}
- .author-info p{font-size:10px}
- .footer{margin-top:60px;padding-top:40px}
- .footer-grid{grid-template-columns:1fr 1fr;gap:25px}
- .footer-grid>div:first-child{grid-column:1/-1}
- .mobile-bar{
-  display:flex;position:fixed;z-index:1100;
-  bottom:0;right:0;left:0;
-  background:rgba(8,8,8,.97);
-  border-top:1px solid var(--line);
-  justify-content:space-around;padding:8px 3px;
-  backdrop-filter:blur(15px);
- }
- .mobile-bar a{
-  display:flex;flex-direction:column;align-items:center;
-  color:#999;font-size:9px;gap:1px;
- }
- .mobile-bar a span{font-size:19px}
- .mobile-bar a.active{color:var(--gold2)}
- body{padding-bottom:60px}
+
+.top-strip .container{
+font-size:9px;
 }
+
+.header-inner{
+min-height:72px;
+}
+
+.brand-symbol{
+width:42px;
+height:42px;
+font-size:29px;
+}
+
+.brand-name{
+font-size:18px;
+}
+
+.brand-sub{
+font-size:8px;
+}
+
+.menu-toggle{
+display:block;
+}
+
+.search-toggle{
+display:none;
+}
+
+.nav{
+display:none;
+position:absolute;
+top:72px;
+right:0;
+left:0;
+background:white;
+border-bottom:2px solid var(--gold);
+padding:20px 5%;
+flex-direction:column;
+align-items:stretch;
+box-shadow:0 12px 20px rgba(0,0,0,.06);
+}
+
+.nav.open{
+display:flex;
+}
+
+.nav a{
+font-size:13px;
+padding:12px 0;
+border-bottom:1px solid var(--line);
+}
+
+.nav a.active:after{
+display:none;
+}
+
+.intro{
+padding:42px 0 24px;
+display:block;
+}
+
+.intro h1{
+font-size:45px;
+}
+
+.intro-note{
+margin-top:22px;
+font-size:10px;
+max-width:none;
+}
+
+.feature{
+grid-template-columns:1fr;
+}
+
+.feature-image{
+min-height:235px;
+grid-row:1;
+}
+
+.feature-content{
+padding:30px 22px;
+}
+
+.feature-content:before{
+top:15px;
+right:15px;
+}
+
+.feature h2{
+font-size:39px;
+}
+
+.feature p{
+font-size:12px;
+}
+
+.ticker{
+margin:22px 0 45px;
+}
+
+.section{
+margin:48px auto;
+}
+
+.section-head h2{
+font-size:29px;
+}
+
+.section-link{
+font-size:9px;
+}
+
+.category-grid{
+grid-template-columns:repeat(2,1fr);
+gap:10px;
+}
+
+.category{
+min-height:130px;
+padding:17px 13px;
+}
+
+.category h3{
+font-size:13px;
+}
+
+.search-area{
+flex-direction:column;
+align-items:stretch;
+}
+
+.search-input{
+width:100%;
+}
+
+.filters{
+overflow-x:auto;
+flex-wrap:nowrap;
+padding-bottom:6px;
+}
+
+.filter-btn{
+white-space:nowrap;
+}
+
+.posts-grid{
+grid-template-columns:1fr;
+gap:17px;
+}
+
+.post-photo{
+height:230px;
+}
+
+.post-body{
+padding:18px;
+}
+
+.post-title{
+font-size:25px;
+}
+
+.quote-band{
+margin:50px 0;
+padding:38px 17px;
+}
+
+.author{
+grid-template-columns:85px 1fr;
+}
+
+.author-emblem{
+font-size:50px;
+}
+
+.author-info{
+padding:20px 14px;
+}
+
+.author-info h2{
+font-size:24px;
+}
+
+.author-info p{
+font-size:10px;
+}
+
+.footer{
+margin-top:60px;
+padding-top:40px;
+}
+
+.footer-grid{
+grid-template-columns:1fr 1fr;
+gap:25px;
+}
+
+.footer-grid>div:first-child{
+grid-column:1/-1;
+}
+
+.mobile-bar{
+display:flex;
+position:fixed;
+z-index:1100;
+bottom:0;
+right:0;
+left:0;
+background:rgba(255,255,255,.97);
+border-top:1px solid var(--line);
+justify-content:space-around;
+padding:8px 3px;
+backdrop-filter:blur(15px);
+}
+
+.mobile-bar a{
+display:flex;
+flex-direction:column;
+align-items:center;
+color:#888;
+font-size:9px;
+gap:1px;
+}
+
+.mobile-bar a span{
+font-size:19px;
+}
+
+.mobile-bar a.active{
+color:var(--gold);
+}
+
+body{
+padding-bottom:60px;
+}
+
+}
+
 @media(min-width:681px){
- .mobile-bar{display:none}
+.mobile-bar{
+display:none;
 }
+}
+
 </style>
 </head>
 
 <body>
 
 <div class="top-strip">
- <div class="container">
-  <span>منصة إعلامية مستقلة</span>
-  <span class="top-label">رؤية • معرفة • تحليل</span>
- </div>
+<div class="container">
+<span>منصة إعلامية مستقلة</span>
+<span class="top-label">رؤية • معرفة • تحليل</span>
+</div>
 </div>
 
 <header class="header">
- <div class="container header-inner">
+<div class="container header-inner">
 
-  <a class="brand" href="#home">
-   <div class="brand-symbol">ف</div>
-   <div>
-    <div class="brand-name" id="siteName">الفياض التساب</div>
-    <div class="brand-sub">منصة إعلامية شخصية لمحمد فياض</div>
-   </div>
-  </a>
+<a class="brand" href="#home">
+<div class="brand-symbol">ف</div>
+<div>
+<div class="brand-name" id="siteName">الفياض التساب</div>
+<div class="brand-sub">منصة إعلامية شخصية لمحمد فياض</div>
+</div>
+</a>
 
-  <nav class="nav" id="mainNav">
-   <a class="active" href="#home">الرئيسية</a>
-   <a href="#categories">الأقسام</a>
-   <a href="#latest">الموضوعات</a>
-   <a href="#about">عن الكاتب</a>
-   <a href="#contact">تواصل</a>
-  </nav>
+<nav class="nav" id="mainNav">
+<a class="active" href="#home">الرئيسية</a>
+<a href="#categories">الأقسام</a>
+<a href="#latest">الموضوعات</a>
+<a href="#about">عن الكاتب</a>
+<a href="#contact">تواصل</a>
+</nav>
 
-  <div class="header-tools">
-   <button class="search-toggle" onclick="document.getElementById('searchInput').focus()">⌕ بحث</button>
-   <button class="menu-toggle" onclick="toggleMenu()">☰</button>
-  </div>
- </div>
+<div class="header-tools">
+<button class="search-toggle" onclick="document.getElementById('searchInput').focus()">⌕ بحث</button>
+<button class="menu-toggle" onclick="toggleMenu()">☰</button>
+</div>
+
+</div>
 </header>
 
 <main id="home">
 
 <div class="container">
 
- <section class="intro">
-  <div>
-   <div class="kicker">THE MEDIA JOURNAL</div>
-   <h1>الصورة الكاملة.<br><span>والرؤية الأعمق.</span></h1>
-  </div>
-  <p class="intro-note" id="siteDescription">
-   مساحة إعلامية للمعرفة والمتابعة والتحليل، نقترب فيها من الأحداث ونبحث عن المعنى.
-  </p>
- </section>
+<section class="intro">
 
- <section class="feature">
-  <div class="feature-image" role="img" aria-label="صورة رياضية تعبيرية"></div>
-  <div class="feature-content">
-   <div class="feature-tag">الفياض التساب · منصة إعلامية</div>
-   <h2>إعلام يتجاوز<br><span>حدود الخبر.</span></h2>
-   <p>
-    نفتح نافذة على الشخصيات وكرة القدم والإعلام،
-    ونقدم مساحة للرأي والتحليل وقراءة المشهد من زوايا مختلفة.
-   </p>
-   <a href="#latest" class="gold-button">اكتشف الموضوعات <span>←</span></a>
-  </div>
- </section>
+<div>
+<div class="kicker">THE MEDIA JOURNAL</div>
+<h1>الصورة الكاملة.<br><span>والرؤية الأعمق.</span></h1>
+</div>
 
- <div class="ticker">
-  <span class="ticker-label">منصة الفياض</span>
-  <span class="ticker-text">شخصيات · كرة القدم · مقالات إعلامية · آراء وتحليلات</span>
- </div>
+<p class="intro-note" id="siteDescription">
+مساحة إعلامية للمعرفة والمتابعة والتحليل، نقترب فيها من الأحداث ونبحث عن المعنى.
+</p>
 
- <section class="section" id="categories">
-  <div class="section-head">
-   <div>
-    <div class="section-overline">EXPLORE OUR SECTIONS</div>
-    <h2>مساحات <span>المعرفة</span></h2>
-   </div>
-  </div>
+</section>
 
-  <div class="category-grid">
-   <a href="#latest" class="category" onclick="filterCategory('شخصيات')">
-    <span class="category-number">01 / PEOPLE</span>
-    <span class="category-icon">♙</span>
-    <h3>شخصيات</h3>
-    <p>سير وتجارب وحكايات</p>
-   </a>
+<section class="feature">
 
-   <a href="#latest" class="category" onclick="filterCategory('كرة القدم')">
-    <span class="category-number">02 / FOOTBALL</span>
-    <span class="category-icon">⚽</span>
-    <h3>كرة القدم</h3>
-    <p>أحداث وقراءات رياضية</p>
-   </a>
+<div class="feature-image" role="img" aria-label="صورة تعبيرية"></div>
 
-   <a href="#latest" class="category" onclick="filterCategory('مقالات إعلامية')">
-    <span class="category-number">03 / MEDIA</span>
-    <span class="category-icon">▤</span>
-    <h3>مقالات إعلامية</h3>
-    <p>الإعلام وصناعة المحتوى</p>
-   </a>
+<div class="feature-content">
 
-   <a href="#latest" class="category" onclick="filterCategory('آراء وتحليلات')">
-    <span class="category-number">04 / OPINION</span>
-    <span class="category-icon">◈</span>
-    <h3>آراء وتحليلات</h3>
-    <p>قراءة ما وراء الأحداث</p>
-   </a>
-  </div>
- </section>
+<div class="feature-tag">الفياض التساب · منصة إعلامية</div>
 
- <section class="section" id="latest">
-  <div class="section-head">
-   <div>
-    <div class="section-overline">LATEST STORIES</div>
-    <h2>أحدث <span>الموضوعات</span></h2>
-   </div>
-   <a href="#latest" class="section-link" onclick="filterCategory('')">جميع الموضوعات ←</a>
-  </div>
+<h2>إعلام يتجاوز<br><span>حدود الخبر.</span></h2>
 
-  <div class="search-area">
-   <input class="search-input" id="searchInput" type="search" placeholder="ابحث عن عنوان أو موضوع...">
-   <div class="filters">
-    <button class="filter-btn active" onclick="filterCategory('')">الكل</button>
-    <button class="filter-btn" onclick="filterCategory('شخصيات')">شخصيات</button>
-    <button class="filter-btn" onclick="filterCategory('كرة القدم')">كرة القدم</button>
-    <button class="filter-btn" onclick="filterCategory('مقالات إعلامية')">مقالات إعلامية</button>
-    <button class="filter-btn" onclick="filterCategory('آراء وتحليلات')">آراء وتحليلات</button>
-   </div>
-  </div>
+<p>
+نفتح نافذة على الشخصيات وكرة القدم والإعلام،
+ونقدم مساحة للرأي والتحليل وقراءة المشهد من زوايا مختلفة.
+</p>
 
-  <div class="posts-grid" id="postsGrid">
-   <div class="no-posts">جاري تحميل الموضوعات...</div>
-  </div>
- </section>
+<a href="#latest" class="gold-button">
+اكتشف الموضوعات <span>←</span>
+</a>
 
- <section class="quote-band">
-  <div class="quote-mark">“</div>
-  <p>الإعلام ليس مجرد نقل لما يحدث، بل محاولة لفهم ما وراء ما يحدث.</p>
-  <small>الفياض التساب · رؤية إعلامية</small>
- </section>
+</div>
 
- <section class="section" id="about">
-  <div class="section-head">
-   <div>
-    <div class="section-overline">ABOUT THE AUTHOR</div>
-    <h2>عن <span>الكاتب</span></h2>
-   </div>
-  </div>
+</section>
 
-  <div class="author">
-   <div class="author-emblem">ف</div>
-   <div class="author-info">
-    <div class="section-overline">THE EDITOR</div>
-    <h2>محمد فياض</h2>
-    <p id="authorBio">
-     منصة إعلامية شخصية تهتم بالشخصيات وكرة القدم والمقالات الإعلامية والآراء والتحليلات.
-    </p>
-   </div>
-  </div>
- </section>
+<div class="ticker">
+<span class="ticker-label">منصة الفياض</span>
+<span class="ticker-text">شخصيات · كرة القدم · مقالات إعلامية · آراء وتحليلات</span>
+</div>
+
+<section class="section" id="categories">
+
+<div class="section-head">
+<div>
+<div class="section-overline">EXPLORE OUR SECTIONS</div>
+<h2>مساحات <span>المعرفة</span></h2>
+</div>
+</div>
+
+<div class="category-grid">
+
+<a href="#latest" class="category" onclick="filterCategory('شخصيات')">
+<span class="category-number">01 / PEOPLE</span>
+<span class="category-icon">♙</span>
+<h3>شخصيات</h3>
+<p>سير وتجارب وحكايات</p>
+</a>
+
+<a href="#latest" class="category" onclick="filterCategory('كرة القدم')">
+<span class="category-number">02 / FOOTBALL</span>
+<span class="category-icon">⚽</span>
+<h3>كرة القدم</h3>
+<p>أحداث وقراءات رياضية</p>
+</a>
+
+<a href="#latest" class="category" onclick="filterCategory('مقالات إعلامية')">
+<span class="category-number">03 / MEDIA</span>
+<span class="category-icon">▤</span>
+<h3>مقالات إعلامية</h3>
+<p>الإعلام وصناعة المحتوى</p>
+</a>
+
+<a href="#latest" class="category" onclick="filterCategory('آراء وتحليلات')">
+<span class="category-number">04 / OPINION</span>
+<span class="category-icon">◈</span>
+<h3>آراء وتحليلات</h3>
+<p>قراءة ما وراء الأحداث</p>
+</a>
+
+</div>
+</section>
+
+<section class="section" id="latest">
+
+<div class="section-head">
+<div>
+<div class="section-overline">LATEST STORIES</div>
+<h2>أحدث <span>الموضوعات</span></h2>
+</div>
+
+<a href="#latest" class="section-link" onclick="filterCategory('')">
+جميع الموضوعات ←
+</a>
+</div>
+
+<div class="search-area">
+
+<input class="search-input" id="searchInput" type="search" placeholder="ابحث عن عنوان أو موضوع...">
+
+<div class="filters">
+
+<button class="filter-btn active" onclick="filterCategory('')">الكل</button>
+<button class="filter-btn" onclick="filterCategory('شخصيات')">شخصيات</button>
+<button class="filter-btn" onclick="filterCategory('كرة القدم')">كرة القدم</button>
+<button class="filter-btn" onclick="filterCategory('مقالات إعلامية')">مقالات إعلامية</button>
+<button class="filter-btn" onclick="filterCategory('آراء وتحليلات')">آراء وتحليلات</button>
+
+</div>
+</div>
+
+<div class="posts-grid" id="postsGrid">
+<div class="no-posts">جاري تحميل الموضوعات...</div>
+</div>
+
+</section>
+
+<section class="quote-band">
+<div class="quote-mark">“</div>
+<p>الإعلام ليس مجرد نقل لما يحدث، بل محاولة لفهم ما وراء ما يحدث.</p>
+<small>الفياض التساب · رؤية إعلامية</small>
+</section>
+
+<section class="section" id="about">
+
+<div class="section-head">
+<div>
+<div class="section-overline">ABOUT THE AUTHOR</div>
+<h2>عن <span>الكاتب</span></h2>
+</div>
+</div>
+
+<div class="author">
+
+<div class="author-emblem">ف</div>
+
+<div class="author-info">
+<div class="section-overline">THE EDITOR</div>
+<h2>محمد فياض</h2>
+<p id="authorBio">
+منصة إعلامية شخصية تهتم بالشخصيات وكرة القدم والمقالات الإعلامية والآراء والتحليلات.
+</p>
+</div>
+
+</div>
+
+</section>
 
 </div>
 </main>
 
 <footer class="footer" id="contact">
- <div class="container">
-  <div class="footer-grid">
-   <div>
-    <div class="footer-brand" id="footerSiteName">الفياض التساب</div>
-    <p>منصة إعلامية شخصية لمحمد فياض.<br>رؤية إعلامية وصوت يقترب من التفاصيل.</p>
-   </div>
-   <div>
-    <h3>تصفح الموقع</h3>
-    <div class="footer-links">
-     <a href="#home">الرئيسية</a>
-     <a href="#categories">الأقسام</a>
-     <a href="#latest">الموضوعات</a>
-    </div>
-   </div>
-   <div>
-    <h3>روابط أخرى</h3>
-    <div class="footer-links">
-     <a href="#about">عن الكاتب</a>
-     <a href="#contact">تواصل معنا</a>
-    </div>
-   </div>
-  </div>
-  <div class="copyright">
-   جميع الحقوق محفوظة © <span id="year"></span> الفياض التساب
-  </div>
- </div>
+
+<div class="container">
+
+<div class="footer-grid">
+
+<div>
+<div class="footer-brand" id="footerSiteName">الفياض التساب</div>
+<p>
+منصة إعلامية شخصية لمحمد فياض.<br>
+رؤية إعلامية وصوت يقترب من التفاصيل.
+</p>
+</div>
+
+<div>
+<h3>تصفح الموقع</h3>
+<div class="footer-links">
+<a href="#home">الرئيسية</a>
+<a href="#categories">الأقسام</a>
+<a href="#latest">الموضوعات</a>
+</div>
+</div>
+
+<div>
+<h3>روابط أخرى</h3>
+<div class="footer-links">
+<a href="#about">عن الكاتب</a>
+<a href="#contact">تواصل معنا</a>
+</div>
+</div>
+
+</div>
+
+<div class="copyright">
+جميع الحقوق محفوظة © <span id="year"></span> الفياض التساب
+</div>
+
+</div>
 </footer>
 
 <div class="mobile-bar">
- <a class="active" href="#home"><span>⌂</span>الرئيسية</a>
- <a href="#categories"><span>▦</span>الأقسام</a>
- <a href="#latest" onclick="setTimeout(()=>document.getElementById('searchInput').focus(),300)"><span>⌕</span>بحث</a>
- <a href="#about"><span>♙</span>الكاتب</a>
- <a href="#contact"><span>✉</span>تواصل</a>
+<a class="active" href="#home"><span>⌂</span>الرئيسية</a>
+<a href="#categories"><span>▦</span>الأقسام</a>
+<a href="#latest" onclick="setTimeout(()=>document.getElementById('searchInput').focus(),300)"><span>⌕</span>بحث</a>
+<a href="#about"><span>♙</span>الكاتب</a>
+<a href="#contact"><span>✉</span>تواصل</a>
 </div>
 
 <script type="module">
+
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
 import {
- getFirestore,collection,getDocs,query,where,doc,onSnapshot
+getFirestore,
+collection,
+getDocs,
+query,
+where,
+doc,
+onSnapshot
 } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
 const firebaseConfig={
- apiKey:"AIzaSyCGwt8im3TKkkfbEQP5__sqH6tp-NB-IUM",
- authDomain:"al-fayyad.firebaseapp.com",
- projectId:"al-fayyad",
- storageBucket:"al-fayyad.firebasestorage.app",
- messagingSenderId:"108693654676",
- appId:"1:108693654676:web:a343c20c7828ed937db881"
+apiKey:"AIzaSyCGwt8im3TKkkfbEQP5__sqH6tp-NB-IUM",
+authDomain:"al-fayyad.firebaseapp.com",
+projectId:"al-fayyad",
+storageBucket:"al-fayyad.firebasestorage.app",
+messagingSenderId:"108693654676",
+appId:"1:108693654676:web:a343c20c7828ed937db881"
 };
 
 const app=initializeApp(firebaseConfig);
@@ -696,136 +1309,266 @@ let allPosts=[];
 let selectedCategory="";
 
 window.toggleMenu=()=>{
- document.getElementById("mainNav").classList.toggle("open");
+document.getElementById("mainNav").classList.toggle("open");
 };
 
 window.filterCategory=(category)=>{
- selectedCategory=category;
- document.querySelectorAll(".filter-btn").forEach(btn=>{
-  btn.classList.toggle("active",btn.textContent.trim()===(category||"الكل"));
- });
- renderPosts();
+
+selectedCategory=category;
+
+document.querySelectorAll(".filter-btn").forEach(btn=>{
+
+btn.classList.toggle(
+"active",
+btn.textContent.trim()===(category||"الكل")
+);
+
+});
+
+renderPosts();
+
 };
 
 function esc(value){
- return String(value??"").replace(/[&<>"']/g,c=>({
-  "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"
- }[c]));
+
+return String(value??"").replace(/[&<>"']/g,c=>({
+
+"&":"&amp;",
+"<":"&lt;",
+">":"&gt;",
+'"':"&quot;",
+"'":"&#039;"
+
+}[c]));
+
 }
 
 function postDate(post){
- const value=post.createdAt||post.date||post.timestamp;
- if(value?.toDate) return value.toDate().toLocaleDateString("ar");
- if(value){
-  const d=new Date(value);
-  if(!isNaN(d)) return d.toLocaleDateString("ar");
- }
- return "";
+
+const value=post.createdAt||post.date||post.timestamp;
+
+if(value?.toDate)
+return value.toDate().toLocaleDateString("ar");
+
+if(value){
+
+const d=new Date(value);
+
+if(!isNaN(d))
+return d.toLocaleDateString("ar");
+
+}
+
+return "";
+
 }
 
 function renderPosts(){
- const grid=document.getElementById("postsGrid");
- const search=document.getElementById("searchInput").value.trim().toLowerCase();
 
- const filtered=allPosts.filter(post=>{
-  const title=String(post.title||"").toLowerCase();
-  const content=String(post.content||"").replace(/<[^>]*>/g,"").toLowerCase();
-  const category=String(post.category||"");
-  return (!selectedCategory||category===selectedCategory)&&
-   (!search||title.includes(search)||content.includes(search));
- });
+const grid=document.getElementById("postsGrid");
 
- if(!filtered.length){
-  grid.innerHTML='<div class="no-posts">لا توجد موضوعات مطابقة حالياً.</div>';
-  return;
- }
+const search=document.getElementById("searchInput")
+.value.trim().toLowerCase();
 
- grid.innerHTML=filtered.map(post=>{
-  const title=esc(post.title||"بدون عنوان");
-  const category=esc(post.category||"عام");
-  const excerpt=esc(String(post.content||"").replace(/<[^>]*>/g,"").slice(0,130));
-  const date=esc(postDate(post));
-  const id=encodeURIComponent(post.id);
-  const image=post.imageUrl||post.image||post.photo||"";
+const filtered=allPosts.filter(post=>{
 
-  return `
-  <article class="post-card">
-   <a href="post.html?id=${id}">
-    <div class="post-photo">
-     ${image
-      ? `<img src="${esc(image)}" alt="${title}" loading="lazy" onerror="this.style.display='none'">`
-      : `<div style="height:100%;display:grid;place-items:center;color:#c9a34a;font-size:65px;font-family:serif">ف</div>`
-     }
-    </div>
-    <div class="post-body">
-     <div class="post-category">${category}</div>
-     <h3 class="post-title">${title}</h3>
-     <p class="post-excerpt">${excerpt}${excerpt.length>=130?"...":""}</p>
-     <div class="post-bottom">
-      <span>${date}</span>
-      <span class="post-read">اقرأ الموضوع ←</span>
-     </div>
-    </div>
-   </a>
-  </article>`;
- }).join("");
+const title=String(post.title||"").toLowerCase();
+
+const content=String(post.content||"")
+.replace(/<[^>]*>/g,"").toLowerCase();
+
+const category=String(post.category||"");
+
+return (!selectedCategory||category===selectedCategory)&&
+(!search||title.includes(search)||content.includes(search));
+
+});
+
+if(!filtered.length){
+
+grid.innerHTML=
+'<div class="no-posts">لا توجد موضوعات مطابقة حالياً.</div>';
+
+return;
+
 }
 
-document.getElementById("searchInput").addEventListener("input",renderPosts);
-document.getElementById("year").textContent=new Date().getFullYear();
+grid.innerHTML=filtered.map(post=>{
+
+const title=esc(post.title||"بدون عنوان");
+
+const category=esc(post.category||"عام");
+
+const excerpt=esc(
+String(post.content||"")
+.replace(/<[^>]*>/g,"")
+.slice(0,130)
+);
+
+const date=esc(postDate(post));
+
+const id=encodeURIComponent(post.id);
+
+const image=post.imageUrl||post.image||post.photo||"";
+
+return `
+
+<article class="post-card">
+
+<a href="post.html?id=${id}">
+
+<div class="post-photo">
+
+${image
+
+? `<img src="${esc(image)}" alt="${title}" loading="lazy" onerror="this.style.display='none'">`
+
+: `<div style="height:100%;display:grid;place-items:center;color:#b89550;font-size:65px;font-family:serif">ف</div>`
+
+}
+
+</div>
+
+<div class="post-body">
+
+<div class="post-category">${category}</div>
+
+<h3 class="post-title">${title}</h3>
+
+<p class="post-excerpt">
+${excerpt}${excerpt.length>=130?"...":""}
+</p>
+
+<div class="post-bottom">
+
+<span>${date}</span>
+
+<span class="post-read">اقرأ الموضوع ←</span>
+
+</div>
+
+</div>
+
+</a>
+
+</article>
+
+`;
+
+}).join("");
+
+}
+
+document.getElementById("searchInput")
+.addEventListener("input",renderPosts);
+
+document.getElementById("year").textContent=
+new Date().getFullYear();
 
 async function loadPosts(){
- const grid=document.getElementById("postsGrid");
- try{
-  const q=query(collection(db,"posts"),where("status","==","published"));
-  const snap=await getDocs(q);
-  allPosts=snap.docs.map(d=>({id:d.id,...d.data()}));
 
-  allPosts.sort((a,b)=>{
-   const timeA=a.createdAt?.toMillis?.()||0;
-   const timeB=b.createdAt?.toMillis?.()||0;
-   return timeB-timeA;
-  });
+const grid=document.getElementById("postsGrid");
 
-  renderPosts();
- }catch(error){
-  console.error(error);
-  grid.innerHTML='<div class="no-posts">تعذر تحميل الموضوعات. تحقق من اتصال الإنترنت وإعدادات قاعدة البيانات.</div>';
- }
+try{
+
+const q=query(
+collection(db,"posts"),
+where("status","==","published")
+);
+
+const snap=await getDocs(q);
+
+allPosts=snap.docs.map(d=>({
+id:d.id,
+...d.data()
+}));
+
+allPosts.sort((a,b)=>{
+
+const timeA=a.createdAt?.toMillis?.()||0;
+
+const timeB=b.createdAt?.toMillis?.()||0;
+
+return timeB-timeA;
+
+});
+
+renderPosts();
+
+}catch(error){
+
+console.error(error);
+
+grid.innerHTML=
+'<div class="no-posts">تعذر تحميل الموضوعات. تحقق من اتصال الإنترنت وإعدادات قاعدة البيانات.</div>';
+
+}
+
 }
 
 function loadSettings(){
- const ref=doc(db,"siteSettings","main");
- onSnapshot(ref,snap=>{
-  if(!snap.exists())return;
-  const data=snap.data();
 
-  if(data.siteName){
-   document.getElementById("siteName").textContent=data.siteName;
-   document.getElementById("footerSiteName").textContent=data.siteName;
-   document.title=data.siteName;
-  }
-  if(data.siteDescription){
-   document.getElementById("siteDescription").textContent=data.siteDescription;
-  }
-  if(data.authorBio){
-   document.getElementById("authorBio").textContent=data.authorBio;
-  }
- },error=>console.error("Settings:",error));
+const ref=doc(db,"siteSettings","main");
+
+onSnapshot(ref,snap=>{
+
+if(!snap.exists())return;
+
+const data=snap.data();
+
+if(data.siteName){
+
+document.getElementById("siteName").textContent=data.siteName;
+
+document.getElementById("footerSiteName").textContent=data.siteName;
+
+document.title=data.siteName;
+
+}
+
+if(data.siteDescription){
+
+document.getElementById("siteDescription").textContent=
+data.siteDescription;
+
+}
+
+if(data.authorBio){
+
+document.getElementById("authorBio").textContent=
+data.authorBio;
+
+}
+
+},error=>console.error("Settings:",error));
+
 }
 
 loadSettings();
+
 loadPosts();
+
 </script>
 
 <script>
-document.querySelectorAll(".nav a,.mobile-bar a").forEach(link=>{
- link.addEventListener("click",()=>{
-  document.querySelectorAll(".nav a,.mobile-bar a").forEach(a=>a.classList.remove("active"));
-  link.classList.add("active");
-  document.getElementById("mainNav").classList.remove("open");
- });
+
+document.querySelectorAll(".nav a,.mobile-bar a")
+.forEach(link=>{
+
+link.addEventListener("click",()=>{
+
+document.querySelectorAll(".nav a,.mobile-bar a")
+.forEach(a=>a.classList.remove("active"));
+
+link.classList.add("active");
+
+document.getElementById("mainNav")
+.classList.remove("open");
+
 });
+
+});
+
 </script>
 
 </body>
