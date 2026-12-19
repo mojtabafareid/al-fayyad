@@ -8,7 +8,7 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
@@ -34,8 +34,10 @@
     }
 
     body {
-      font-family: 'Cairo', sans-serif;
-      background: var(--pearl);
+      font-family: 'Alexandria', sans-serif;
+      background:
+        radial-gradient(circle at 5% 10%, rgba(53,169,156,.07), transparent 25%),
+        var(--pearl);
       color: var(--text);
       line-height: 1.9;
       min-height: 100vh;
@@ -47,13 +49,15 @@
     }
 
     button {
-      font-family: inherit;
+      font: inherit;
     }
 
-    /* رأس الصفحة */
-
     .topbar {
-      background: var(--petrol);
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(16,59,67,.96);
+      backdrop-filter: blur(15px);
       color: white;
       padding: 15px 20px;
       box-shadow: 0 5px 25px rgba(16,59,67,.12);
@@ -70,7 +74,7 @@
 
     .brand {
       font-size: 21px;
-      font-weight: 900;
+      font-weight: 800;
       color: white;
     }
 
@@ -92,8 +96,6 @@
     .home-link:hover {
       background: var(--teal);
     }
-
-    /* محتوى المقال */
 
     .page {
       max-width: 900px;
@@ -122,7 +124,7 @@
       padding: 5px 15px;
       border-radius: 30px;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 700;
       border: 1px solid #ccebe4;
       margin-bottom: 14px;
     }
@@ -131,7 +133,7 @@
       font-size: clamp(25px, 5vw, 39px);
       line-height: 1.65;
       color: var(--petrol);
-      font-weight: 900;
+      font-weight: 800;
       margin-bottom: 13px;
       overflow-wrap: anywhere;
     }
@@ -142,13 +144,13 @@
       flex-wrap: wrap;
       gap: 15px;
       color: var(--muted);
-      font-size: 13px;
+      font-size: 12px;
     }
 
     .article-content {
       padding: 35px;
       color: var(--text);
-      font-size: 17px;
+      font-size: 16px;
       line-height: 2.25;
       overflow-wrap: anywhere;
     }
@@ -207,8 +209,8 @@
       align-items: center;
       gap: 7px;
       color: var(--petrol);
-      font-size: 14px;
-      font-weight: 800;
+      font-size: 13px;
+      font-weight: 700;
     }
 
     .counter-number {
@@ -223,7 +225,7 @@
       padding: 10px 22px;
       border-radius: 12px;
       font-size: 13px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
       transition: .25s;
     }
@@ -245,6 +247,12 @@
       transform: none;
     }
 
+    .interaction-message {
+      width: 100%;
+      color: var(--muted);
+      font-size: 11px;
+    }
+
     /* المشاركة */
 
     .share-section {
@@ -254,8 +262,8 @@
 
     .share-title {
       color: var(--petrol);
-      font-size: 15px;
-      font-weight: 900;
+      font-size: 14px;
+      font-weight: 800;
       margin-bottom: 13px;
     }
 
@@ -272,7 +280,7 @@
       padding: 8px 15px;
       border-radius: 10px;
       font-size: 12px;
-      font-weight: 800;
+      font-weight: 700;
       cursor: pointer;
       transition: .2s;
     }
@@ -294,15 +302,13 @@
       padding: 10px 25px;
       border-radius: 12px;
       font-size: 13px;
-      font-weight: 800;
+      font-weight: 700;
       transition: .2s;
     }
 
     .back-button:hover {
       background: var(--petrol);
     }
-
-    /* التحميل والأخطاء */
 
     .status-box {
       background: white;
@@ -337,10 +343,8 @@
       text-align: center;
       padding: 20px;
       color: var(--muted);
-      font-size: 12px;
+      font-size: 11px;
     }
-
-    /* الهاتف */
 
     @media(max-width:600px) {
       .topbar {
@@ -397,84 +401,116 @@
 
 <body>
 
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a href="index.html" class="brand">
-        الفياض <span>الأدبي</span>
-      </a>
+<header class="topbar">
+  <div class="topbar-inner">
 
-      <a href="index.html" class="home-link">
-        الرئيسية ←
-      </a>
-    </div>
-  </header>
+    <a href="index.html" class="brand">
+      الفياض <span>الأدبي</span>
+    </a>
 
-  <main class="page">
+    <a href="index.html" class="home-link">
+      الرئيسية ←
+    </a>
 
-    <div id="loadingBox" class="status-box">
-      <div class="loader"></div>
-      <p>جاري تحميل المقال...</p>
-    </div>
+  </div>
+</header>
 
-    <div id="errorBox" class="status-box" style="display:none">
-      <h2>تعذّر عرض المقال</h2>
-      <p id="errorMessage">المقال غير متاح حالياً.</p>
-      <br>
-      <a href="index.html" class="back-button">العودة للرئيسية</a>
-    </div>
+<main class="page">
 
-    <article id="articleCard" class="article-card" style="display:none">
+  <div id="loadingBox" class="status-box">
+    <div class="loader"></div>
+    <p>جاري تحميل المقال...</p>
+  </div>
 
-      <div class="article-header">
-        <span id="category" class="category">عام</span>
+  <div id="errorBox" class="status-box" style="display:none">
+    <h2>تعذّر عرض المقال</h2>
+    <p id="errorMessage">المقال غير متاح حالياً.</p>
+    <br>
+    <a href="index.html" class="back-button">العودة للرئيسية</a>
+  </div>
 
-        <h1 id="title" class="article-title"></h1>
+  <article id="articleCard" class="article-card" style="display:none">
 
-        <div class="article-meta">
-          <span>📅 <span id="date"></span></span>
-          <span>✦ الفياض الأدبي</span>
-        </div>
+    <div class="article-header">
+
+      <span id="category" class="category">عام</span>
+
+      <h1 id="title" class="article-title"></h1>
+
+      <div class="article-meta">
+        <span>📅 <span id="date"></span></span>
+        <span>✦ الفياض الأدبي</span>
       </div>
 
-      <div id="content" class="article-content"></div>
+    </div>
 
-      <div class="interaction-box">
+    <div id="content" class="article-content"></div>
 
-        <div class="counters">
-          <div class="counter">
-            ❤️
-            <span class="counter-number" id="likesCount">0</span>
-            <span>إعجاب</span>
-          </div>
+    <div class="interaction-box">
 
-          <div class="counter">
-            👁
-            <span class="counter-number" id="viewsCount">0</span>
-            <span>مشاهدة</span>
-          </div>
+      <div class="counters">
+
+        <div class="counter">
+          ❤️
+          <span class="counter-number" id="likesCount">0</span>
+          <span>إعجاب</span>
         </div>
 
-        <button id="likeButton" class="like-button" disabled>
-          ❤️ أعجبني
-        </button>
+        <div class="counter">
+          👁
+          <span class="counter-number" id="viewsCount">0</span>
+          <span>مشاهدة</span>
+        </div>
 
       </div>
 
-      <div class="share-section">
-        <div class="share-title">شارك المقال مع الآخرين</div>
+      <button id="likeButton" class="like-button" disabled>
+        ❤️ أعجبني
+      </button>
 
-        <div class="share-buttons">
-          <button class="share-btn" onclick="shareWhatsApp()">واتساب</button>
-          <button class="share-btn" onclick="shareFacebook()">فيسبوك</button>
-          <button class="share-btn" onclick="shareTelegram()">تيليجرام</button>
-          <button class="share-btn" onclick="shareX()">X</button>
-          <button class="share-btn" onclick="copyLink()">نسخ الرابط</button>
-        </div>
+      <div id="interactionMessage" class="interaction-message">
+        جاري تجهيز التفاعل...
       </div>
 
-    </article>
+    </div>
 
-    <div class="back-area">
-      <a href="index.html" class="back-button">
-        العودة إلى الصفحة الرئيسية
-      </a
+    <div class="share-section">
+
+      <div class="share-title">شارك المقال مع الآخرين</div>
+
+      <div class="share-buttons">
+        <button class="share-btn" onclick="shareWhatsApp()">واتساب</button>
+        <button class="share-btn" onclick="shareFacebook()">فيسبوك</button>
+        <button class="share-btn" onclick="shareTelegram()">تيليجرام</button>
+        <button class="share-btn" onclick="shareX()">X</button>
+        <button class="share-btn" onclick="copyLink()">نسخ الرابط</button>
+      </div>
+
+    </div>
+
+  </article>
+
+  <div class="back-area">
+    <a href="index.html" class="back-button">
+      العودة إلى الصفحة الرئيسية
+    </a>
+  </div>
+
+</main>
+
+<footer>
+  جميع الحقوق محفوظة © <span id="year"></span> الفياض الأدبي
+</footer>
+
+<script type="module">
+
+import {
+  initializeApp
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+
+import {
+  getFirestore,
+  doc,
+  onSnapshot,
+  runTransaction,
+  serverTimestamp
