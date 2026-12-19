@@ -10,6 +10,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@300;400;500;600;700;800&family=Amiri:wght@400;700&display=swap" rel="stylesheet">
 
+<!-- Font Awesome للأيقونات -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
 <style>
 :root {
   --petrol: #103b43;
@@ -35,6 +38,7 @@
 
 html {
   scroll-behavior: smooth;
+  scroll-padding-top: 100px;
 }
 
 body {
@@ -748,6 +752,128 @@ body.dark-mode {
   font-size: 10px;
 }
 
+/* =====================================
+   FLOATING GLASS BOTTOM NAVIGATION
+===================================== */
+
+.mobile-bottom-nav {
+  display: none;
+}
+
+@media (max-width: 650px) {
+
+  .mobile-bottom-nav {
+    display: flex;
+    position: fixed;
+    z-index: 2000;
+
+    bottom: calc(12px + env(safe-area-inset-bottom));
+    left: 15px;
+    right: 15px;
+
+    min-height: 73px;
+    padding: 8px 7px;
+
+    justify-content: space-around;
+    align-items: center;
+    gap: 3px;
+
+    /* الزجاج الشفاف */
+    background: rgba(16, 59, 67, .76);
+
+    backdrop-filter: blur(24px) saturate(160%);
+    -webkit-backdrop-filter: blur(24px) saturate(160%);
+
+    /* الحواف المنحنية */
+    border-radius: 28px;
+
+    border: 1px solid rgba(255,255,255,.20);
+
+    box-shadow:
+      0 12px 35px rgba(16,59,67,.23),
+      inset 0 1px 1px rgba(255,255,255,.17);
+
+    animation: navAppear .5s ease;
+  }
+
+  @keyframes navAppear {
+    from {
+      opacity: 0;
+      transform: translateY(25px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .bottom-nav-item {
+    flex: 1;
+    min-width: 0;
+    height: 57px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    gap: 3px;
+
+    color: rgba(255,255,255,.72);
+    text-decoration: none;
+
+    font-size: 10px;
+    font-weight: 600;
+
+    border-radius: 20px;
+
+    transition:
+      background .25s ease,
+      color .25s ease,
+      transform .25s ease;
+  }
+
+  .bottom-nav-item .nav-icon {
+    font-size: 18px;
+    line-height: 1.4;
+    transition: transform .25s ease;
+  }
+
+  .bottom-nav-item.active {
+    color: #a9eddb;
+    background: rgba(255,255,255,.13);
+  }
+
+  .bottom-nav-item.active .nav-icon {
+    color: #a9eddb;
+    transform: translateY(-2px);
+  }
+
+  .bottom-nav-item:active {
+    transform: scale(.91);
+  }
+
+  /* مساحة حتى لا يغطي الشريط المحتوى */
+  body {
+    padding-bottom: 115px;
+  }
+
+  /* الشريط الزجاجي في الوضع الليلي */
+  .dark-mode .mobile-bottom-nav {
+    background: rgba(12, 37, 42, .83);
+    border-color: rgba(255,255,255,.13);
+
+    box-shadow:
+      0 12px 35px rgba(0,0,0,.32),
+      inset 0 1px 1px rgba(255,255,255,.10);
+  }
+
+  .dark-mode .bottom-nav-item.active {
+    background: rgba(53,169,156,.19);
+    color: #8ce0ce;
+  }
+}
+
 /* MOBILE */
 
 @media (max-width: 900px) {
@@ -958,7 +1084,7 @@ body.dark-mode {
 <main>
 
 <!-- HERO -->
-<section class="hero">
+<section class="hero" id="home">
   <div class="container">
     <div class="hero-box">
 
@@ -1090,7 +1216,7 @@ body.dark-mode {
 </main>
 
 <!-- FOOTER -->
-<footer class="footer">
+<footer class="footer" id="more">
   <div class="container">
 
     <div class="footer-content">
@@ -1106,7 +1232,7 @@ body.dark-mode {
       </div>
 
       <div class="footer-links">
-        <a href="#">الرئيسية</a>
+        <a href="#home">الرئيسية</a>
         <a href="#articles">المقالات</a>
         <a href="#categories">الأقسام</a>
         <a href="#about">عن الموقع</a>
@@ -1122,6 +1248,36 @@ body.dark-mode {
 
   </div>
 </footer>
+
+<!-- MOBILE FLOATING BOTTOM NAVIGATION -->
+<nav class="mobile-bottom-nav" aria-label="التنقل الرئيسي">
+
+  <a href="#home" class="bottom-nav-item active" data-section="home">
+    <span class="nav-icon"><i class="fa-solid fa-house"></i></span>
+    <span>الرئيسية</span>
+  </a>
+
+  <a href="#articles" class="bottom-nav-item" data-section="articles">
+    <span class="nav-icon"><i class="fa-solid fa-book-open"></i></span>
+    <span>المقالات</span>
+  </a>
+
+  <a href="#categories" class="bottom-nav-item" data-section="categories">
+    <span class="nav-icon"><i class="fa-solid fa-layer-group"></i></span>
+    <span>الأقسام</span>
+  </a>
+
+  <a href="#about" class="bottom-nav-item" data-section="about">
+    <span class="nav-icon"><i class="fa-solid fa-user"></i></span>
+    <span>عن الموقع</span>
+  </a>
+
+  <a href="#more" class="bottom-nav-item" data-section="more">
+    <span class="nav-icon"><i class="fa-solid fa-ellipsis"></i></span>
+    <span>المزيد</span>
+  </a>
+
+</nav>
 
 <!-- FIREBASE -->
 <script type="module">
@@ -1168,7 +1324,6 @@ function loadSettings() {
     const data = snapshot.data();
 
     if (data.siteName) {
-
       document.getElementById("siteName").textContent =
         data.siteName;
 
@@ -1471,7 +1626,8 @@ loadPosts();
 <!-- THEME SYSTEM -->
 <script>
 
-// قراءة الوضع المحفوظ
+/* قراءة الوضع المحفوظ */
+
 (function () {
 
   const savedTheme = localStorage.getItem("siteTheme");
@@ -1503,14 +1659,16 @@ function applyTheme(theme) {
 
 }
 
-// تهيئة الزر حسب الوضع الحالي
+/* تهيئة الزر */
+
 applyTheme(
   document.body.classList.contains("dark-mode")
     ? "dark"
     : "light"
 );
 
-// التبديل عند الضغط
+/* التبديل عند الضغط */
+
 themeToggle.addEventListener("click", () => {
 
   const newTheme =
@@ -1521,6 +1679,71 @@ themeToggle.addEventListener("click", () => {
   applyTheme(newTheme);
 
 });
+
+</script>
+
+<!-- BOTTOM NAVIGATION ACTIVE STATE -->
+<script>
+
+(function () {
+
+  const navItems = document.querySelectorAll(".bottom-nav-item");
+
+  const sections = [
+    document.getElementById("home"),
+    document.getElementById("articles"),
+    document.getElementById("categories"),
+    document.getElementById("about"),
+    document.getElementById("more")
+  ];
+
+  function setActive(sectionId) {
+
+    navItems.forEach((item) => {
+
+      item.classList.toggle(
+        "active",
+        item.dataset.section === sectionId
+      );
+
+    });
+
+  }
+
+  navItems.forEach((item) => {
+
+    item.addEventListener("click", function () {
+      setActive(this.dataset.section);
+    });
+
+  });
+
+  if ("IntersectionObserver" in window) {
+
+    const observer = new IntersectionObserver((entries) => {
+
+      const visible = entries
+        .filter(entry => entry.isIntersecting)
+        .sort((a, b) =>
+          b.intersectionRatio - a.intersectionRatio
+        );
+
+      if (visible.length) {
+        setActive(visible[0].target.id);
+      }
+
+    }, {
+      rootMargin: "-20% 0px -55% 0px",
+      threshold: [0, 0.2, 0.5, 0.8]
+    });
+
+    sections.forEach((section) => {
+      if (section) observer.observe(section);
+    });
+
+  }
+
+})();
 
 </script>
 
